@@ -370,12 +370,6 @@
 ![Diagrama de arquitectura](./Diagramas/Diagrama_Arquitectura.png)
 
 
-### Componentes
-
-### Interacciones
-
-### Flujo de Datos
-
 ## Metodología Ágil Utilizada
 
 ### Explicación de la Metodología Ágil Aplicada (Scrum, Kanban, etc.)
