@@ -359,6 +359,42 @@
 
 ### Diagramas Detallados por Funcionalidad
 
+RF1
+
+![View](/Documentacion/Diagramas/RF1.png)
+
+RF2
+
+![View](/Documentacion/Diagramas/RF2.png)
+
+RF3
+
+![View](/Documentacion/Diagramas/RF3.png)
+
+RF4
+
+![View](/Documentacion/Diagramas/RF4.png)
+
+RF5
+
+![View](/Documentacion/Diagramas/RF5.png)
+
+RF6
+
+![View](/Documentacion/Diagramas/RF6.png)
+
+RF7
+
+![View](/Documentacion/Diagramas/RF7.png)
+
+RF8
+
+![View](/Documentacion/Diagramas/RF8.png)
+
+RF9
+
+![View](/Documentacion/Diagramas/RF9.png)
+
 ## Diseño de las Bases de Datos
 
 ### Modelos Entidad‑Relación (ER)
