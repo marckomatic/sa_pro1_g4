@@ -531,17 +531,17 @@ Cierre de sesión (Logout)
 #### User Service
 Gestiona datos de usuario/cliente, perfiles del hogar (máx. 5), suscripción (FREE/PREMIUM), promociones y reportes de usuarios. No guarda contraseñas (eso es del Auth Service).
 
-![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_user_service.png)
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_user_service)
 
 #### Auth Service
 Gestiona identidades, credenciales, MFA, sesiones/tokens, lockout e emails de verificación. Soporta dos contextos: CONSUMER (usuarios) y BACKOFFICE (gestores/administradores). No referencia con FK a otras BDs: usa subject_id + context.
 
-![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_auth_service.png)
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_auth_service)
 
 #### Content Service
 Catálogo de contenidos, géneros, medios, ventanas de disponibilidad, visibilidad por plan y soporte de carga masiva.
 
-![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service.png)
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service)
 
 
 ### Esquemas de Bases de Datos
