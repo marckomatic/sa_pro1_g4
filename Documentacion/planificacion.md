@@ -528,7 +528,369 @@ Cierre de sesión (Logout)
 
 ### Modelos Entidad‑Relación (ER)
 
+#### User Service
+Gestiona datos de usuario/cliente, perfiles del hogar (máx. 5), suscripción (FREE/PREMIUM), promociones y reportes de usuarios. No guarda contraseñas (eso es del Auth Service).
+
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_user_service.png)
+
+#### Auth Service
+Gestiona identidades, credenciales, MFA, sesiones/tokens, lockout e emails de verificación. Soporta dos contextos: CONSUMER (usuarios) y BACKOFFICE (gestores/administradores). No referencia con FK a otras BDs: usa subject_id + context.
+
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_auth_service.png)
+
+#### Content Service
+Catálogo de contenidos, géneros, medios, ventanas de disponibilidad, visibilidad por plan y soporte de carga masiva.
+
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service.png)
+
+
 ### Esquemas de Bases de Datos
+
+#### User Service
+```sql
+CREATE DATABASE IF NOT EXISTS user_db
+  DEFAULT CHARACTER SET utf8mb4
+  DEFAULT COLLATE utf8mb4_0900_ai_ci;
+USE user_db;
+
+CREATE TABLE users (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  first_name VARCHAR(80),
+  last_name  VARCHAR(80),
+  email VARCHAR(150) NOT NULL,
+  email_norm VARCHAR(150) AS (LOWER(email)) STORED,
+  phone VARCHAR(30),
+  department VARCHAR(100),
+  city VARCHAR(100),
+  address TEXT,
+  birthdate DATE,
+  sex ENUM('M','F','X'),
+  avatar_url VARCHAR(500),
+  is_blocked BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_users_email_norm (email_norm)
+) ENGINE=InnoDB;
+
+CREATE TABLE profiles (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  name VARCHAR(80) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  KEY idx_profiles_user (user_id)
+) ENGINE=InnoDB;
+
+-- afinidades (desacopladas del catálogo: se guarda el code del género)
+CREATE TABLE user_affinities (
+  user_id BIGINT NOT NULL,
+  category_code VARCHAR(80) NOT NULL,
+  added_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, category_code),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- suscripciones y pagos (plan_code textual: FREE/PREMIUM)
+CREATE TABLE subscriptions (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  plan_code VARCHAR(40) NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NULL,
+  status ENUM('ACTIVE','CANCELLED','EXPIRED') NOT NULL DEFAULT 'ACTIVE',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  KEY idx_sub_user_status (user_id, status)
+) ENGINE=InnoDB;
+
+CREATE TABLE subscription_payments (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  subscription_id BIGINT NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  currency VARCHAR(8) NOT NULL DEFAULT 'GTQ',
+  provider VARCHAR(32) NOT NULL,
+  provider_ref VARCHAR(128),
+  status ENUM('APPROVED','FAILED') NOT NULL,
+  paid_at DATETIME NULL,
+  failure_reason TEXT,
+  FOREIGN KEY (subscription_id) REFERENCES subscriptions(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- promociones
+CREATE TABLE promotions (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(120) NOT NULL,
+  type ENUM('PERCENT','FIXED') NOT NULL,
+  value DECIMAL(10,2) NOT NULL,
+  start_at DATETIME NOT NULL,
+  end_at DATETIME NOT NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CHECK (end_at > start_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE promotion_assignments (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  promotion_id BIGINT NOT NULL,
+  user_id BIGINT NOT NULL,
+  scope ENUM('GLOBAL','ACCOUNT') NOT NULL DEFAULT 'ACCOUNT',
+  assigned_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (promotion_id) REFERENCES promotions(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- reportes de usuarios
+CREATE TABLE user_reports (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  reason VARCHAR(120) NOT NULL,
+  detail TEXT,
+  status ENUM('OPEN','IN_REVIEW','RESOLVED','BLOCKED') NOT NULL DEFAULT 'OPEN',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  KEY idx_reports_status (status)
+) ENGINE=InnoDB;
+
+CREATE TABLE report_actions (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  report_id BIGINT NOT NULL,
+  admin_ref BIGINT NULL, -- id del admin en otro servicio
+  action ENUM('NOTE','BLOCK','UNBLOCK','DISCOUNT') NOT NULL,
+  notes TEXT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (report_id) REFERENCES user_reports(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+```
+
+#### Auth Service
+```sql
+CREATE DATABASE IF NOT EXISTS auth_db
+  DEFAULT CHARACTER SET utf8mb4
+  DEFAULT COLLATE utf8mb4_0900_ai_ci;
+USE auth_db;
+
+CREATE TABLE identities (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  context ENUM('CONSUMER','BACKOFFICE') NOT NULL,
+  subject_id BIGINT NOT NULL,  -- id en user/backoffice (sin FK cruzada)
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE principals (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  identity_id BIGINT NOT NULL,
+  type ENUM('EMAIL','USERNAME') NOT NULL,
+  value VARCHAR(150) NOT NULL,
+  value_norm VARCHAR(150) AS (LOWER(value)) STORED,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_principal (type, value_norm),
+  FOREIGN KEY (identity_id) REFERENCES identities(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- RNF-1: bcrypt cost 10
+CREATE TABLE password_credentials (
+  identity_id BIGINT PRIMARY KEY,
+  password_hash VARCHAR(255) NOT NULL,
+  algo VARCHAR(20) NOT NULL DEFAULT 'bcrypt',
+  cost TINYINT NOT NULL DEFAULT 10,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (identity_id) REFERENCES identities(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- RNF-SEG-02: MFA para backoffice
+CREATE TABLE mfa_secrets (
+  identity_id BIGINT PRIMARY KEY,
+  secret VARCHAR(128) NOT NULL,
+  enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (identity_id) REFERENCES identities(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- sesiones / refresh (logout = revoked)
+CREATE TABLE sessions (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  identity_id BIGINT NOT NULL,
+  refresh_token_hash VARCHAR(255) NOT NULL,
+  issued_at DATETIME NOT NULL,
+  expires_at DATETIME NOT NULL,
+  revoked BOOLEAN NOT NULL DEFAULT FALSE,
+  revoked_at DATETIME NULL,
+  UNIQUE KEY uq_refresh (refresh_token_hash),
+  KEY idx_sessions_exp (expires_at),
+  FOREIGN KEY (identity_id) REFERENCES identities(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- verificación y reset
+CREATE TABLE verification_tokens (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  identity_id BIGINT NOT NULL,
+  token CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_verify (token),
+  FOREIGN KEY (identity_id) REFERENCES identities(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE reset_tokens (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  identity_id BIGINT NOT NULL,
+  token CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_reset (token),
+  FOREIGN KEY (identity_id) REFERENCES identities(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- antifuerza bruta / lockout
+CREATE TABLE login_attempts (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  principal VARCHAR(150) NOT NULL,
+  context ENUM('CONSUMER','BACKOFFICE') NOT NULL,
+  success BOOLEAN NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_attempts (principal, created_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE account_lockouts (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  context ENUM('CONSUMER','BACKOFFICE') NOT NULL,
+  subject_id BIGINT NOT NULL,
+  locked_until DATETIME NOT NULL,
+  failed_count INT NOT NULL DEFAULT 0,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_lock (context, subject_id)
+) ENGINE=InnoDB;
+
+-- backoffice mínimo para RBAC (si lo manejas aquí)
+CREATE TABLE backoffice_users (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  email VARCHAR(150) NOT NULL,
+  email_norm VARCHAR(150) AS (LOWER(email)) STORED,
+  display_name VARCHAR(120),
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_bo_email (email_norm)
+) ENGINE=InnoDB;
+
+CREATE TABLE roles (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  code VARCHAR(40) NOT NULL UNIQUE,  -- ADMIN, CONTENT_MANAGER
+  name VARCHAR(80) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE backoffice_user_roles (
+  user_id BIGINT NOT NULL,
+  role_id INT NOT NULL,
+  PRIMARY KEY (user_id, role_id),
+  FOREIGN KEY (user_id) REFERENCES backoffice_users(id) ON DELETE CASCADE,
+  FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- semillas roles
+INSERT IGNORE INTO roles(code,name) VALUES ('ADMIN','Administrador'),('CONTENT_MANAGER','Gestor de Contenido');
+```
+
+#### Content Service
+```sql
+CREATE DATABASE IF NOT EXISTS content_db
+  DEFAULT CHARACTER SET utf8mb4
+  DEFAULT COLLATE utf8mb4_0900_ai_ci;
+USE content_db;
+
+CREATE TABLE genres (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(80) NOT NULL,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_genre_name (name)
+) ENGINE=InnoDB;
+
+CREATE TABLE contents (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  title VARCHAR(200) NOT NULL,
+  synopsis TEXT,
+  released_at DATE NULL,
+  classification VARCHAR(50),
+  language VARCHAR(50),
+  duration_minutes INT,
+  is_recommended BOOLEAN NOT NULL DEFAULT FALSE,
+  popularity_score INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_content_released (released_at),
+  KEY idx_content_recommended (is_recommended),
+  KEY idx_content_popularity (popularity_score)
+) ENGINE=InnoDB;
+
+CREATE TABLE media_assets (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  content_id BIGINT NOT NULL,
+  type ENUM('poster','still','backdrop') NOT NULL,
+  url VARCHAR(500) NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
+  KEY idx_media_content (content_id, sort_order)
+) ENGINE=InnoDB;
+
+CREATE TABLE content_genres (
+  content_id BIGINT NOT NULL,
+  genre_id BIGINT NOT NULL,
+  PRIMARY KEY (content_id, genre_id),
+  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
+  FOREIGN KEY (genre_id)   REFERENCES genres(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE availability_windows (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  content_id BIGINT NOT NULL,
+  start_at DATETIME NOT NULL,
+  end_at   DATETIME NOT NULL,
+  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
+  CHECK (end_at > start_at),
+  KEY idx_avail_window (content_id, start_at, end_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE plan_visibility (
+  content_id BIGINT NOT NULL,
+  plan_code VARCHAR(40) NOT NULL, -- FREE, PREMIUM, ...
+  PRIMARY KEY (content_id, plan_code),
+  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- carga masiva
+CREATE TABLE import_batches (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  source_filename VARCHAR(255),
+  source_format ENUM('CSV','XLSX','JSON') NOT NULL,
+  uploader_ref VARCHAR(64),
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  inserted_count INT NOT NULL DEFAULT 0,
+  updated_count  INT NOT NULL DEFAULT 0,
+  rejected_count INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+
+CREATE TABLE `import_results` (
+  `id` BIGINT PRIMARY KEY AUTO_INCREMENT,
+  `batch_id` BIGINT NOT NULL,
+  `row_number` INT NOT NULL,
+  `status` ENUM('INSERTED','UPDATED','REJECTED') NOT NULL,
+  `message` TEXT,
+  `content_id` BIGINT NULL,
+  FOREIGN KEY (`batch_id`)  REFERENCES `import_batches`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`content_id`) REFERENCES `contents`(`id`) ON DELETE SET NULL,
+  KEY `idx_ir_batch` (`batch_id`)
+) ENGINE=InnoDB;
+
+-- semillas de ejemplo
+INSERT IGNORE INTO genres(name) VALUES ('Acción'),('Comedia'),('Drama');
+```
+
+
 
 ## Diagrama de Arquitectura
 
