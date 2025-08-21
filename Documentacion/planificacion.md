@@ -395,6 +395,48 @@ RF9
 
 ![View](/Documentacion/Diagramas/RF9.png)
 
+RF10
+
+![View](/Documentacion/Diagramas/RF10.png)
+
+RF11
+
+![View](/Documentacion/Diagramas/RF11.png)
+
+RF12
+
+![View](/Documentacion/Diagramas/RF12.png)
+
+RF13
+
+![View](/Documentacion/Diagramas/RF13.png)
+
+RF14
+
+![View](/Documentacion/Diagramas/RF14.png)
+
+RF15
+
+![View](/Documentacion/Diagramas/RF15.png)
+
+RF16
+
+![View](/Documentacion/Diagramas/RF16.png)
+
+RF17
+
+![View](/Documentacion/Diagramas/RF17.png)
+
+RF18
+
+![View](/Documentacion/Diagramas/RF18.png)
+
+RF19
+
+![View](/Documentacion/Diagramas/RF19.png)
+
+
+
 ## Diseño de las Bases de Datos
 
 ### Modelos Entidad‑Relación (ER)
