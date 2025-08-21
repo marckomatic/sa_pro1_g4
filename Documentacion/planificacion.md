@@ -347,6 +347,89 @@
 
 ### Diagrama de Secuencia por Funcionalidad
 
+Registro de Usuario
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf1.png)
+
+Login de Usuario 
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf2.png)
+
+Acceso de cuenta gratuita
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf3.png)
+
+Actualización a suscripción premium
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf4.png)
+
+Edición de datos de cuetna
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf5.png)
+
+Gestión de perfiles de hogar
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf6.png)
+
+Administración de Usuarios
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf7.png)
+
+
+Gestión de Descuentos y Promociones
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf8.png)
+
+Seguimiento y gestión de reportes de usuarios
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf9.png)
+
+Gestión de plan por contenido y categorías
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf10.png)
+
+Carga masiva de contenido
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf11.png)
+
+
+Login diferenciado para gestor y administrador
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf12.png)
+
+Visualización de catálogo por secciones con carruseles
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf13.png)
+
+
+Navegación por categorías
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf14.png)
+
+Visualización de detalle de contenido
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf15.png)
+
+
+Recomendación destacada en portada 
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf16.png)
+
+Favoritos del usuario
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf17.png)
+
+Lista "Ver mas tarde"
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf18.png)
+
+
+Cierre de sesión (Logout)
+
+![View](/Documentacion/Diagramas/diagramas-secuencia/diagrama-secuencia-rf19.png)
+
+
+
 ## Contratos de Microservicios
 
 ### Definición de API para cada Microservicio
@@ -357,84 +440,88 @@
 
 ### Diagrama de Alto Nivel del Sistema
 
+Diagrama general del sistema
+
+![View](/Documentacion/Diagramas/casos-de-uso/diagrama-general.png)
+
+
 ### Diagramas Detallados por Funcionalidad
 
-RF1
+Registro de Usuario
 
-![View](/Documentacion/Diagramas/RF1.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF1.png)
 
-RF2
+Login de Usuario
 
-![View](/Documentacion/Diagramas/RF2.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF2.png)
 
-RF3
+Acceso de cuenta gratuita
 
-![View](/Documentacion/Diagramas/RF3.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF3.png)
 
-RF4
+Actualización a suscripción premium
 
-![View](/Documentacion/Diagramas/RF4.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF4.png)
 
-RF5
+Edición de datos de cuenta
 
-![View](/Documentacion/Diagramas/RF5.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF5.png)
 
-RF6
+Gestión de perfiles de hogar  
 
-![View](/Documentacion/Diagramas/RF6.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF6.png)
 
-RF7
+Administración de Usuarios
 
-![View](/Documentacion/Diagramas/RF7.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF7.png)
 
-RF8
+Gestión de Descuentos y Promociones  
 
-![View](/Documentacion/Diagramas/RF8.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF8.png)
 
-RF9
+Seguimiento y gestión de reportes de usuarios  
 
-![View](/Documentacion/Diagramas/RF9.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF9.png)
 
-RF10
+Gestión de plan por contenido y categorías  
 
-![View](/Documentacion/Diagramas/RF10.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF10.png)
 
-RF11
+Carga masiva de contenido  
 
-![View](/Documentacion/Diagramas/RF11.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF11.png)
 
-RF12
+Login diferenciado para gestor y administrador  
 
-![View](/Documentacion/Diagramas/RF12.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF12.png)
 
-RF13
+Visualización de catálogo por secciones con carruseles  
 
-![View](/Documentacion/Diagramas/RF13.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF13.png)
 
-RF14
+Navegación por categorías  
 
-![View](/Documentacion/Diagramas/RF14.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF14.png)
 
-RF15
+Visualización de detalle de contenido  
 
-![View](/Documentacion/Diagramas/RF15.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF15.png)
 
-RF16
+Recomendación destacada en portada  
 
-![View](/Documentacion/Diagramas/RF16.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF16.png)
 
-RF17
+Favoritos del usuario  
 
-![View](/Documentacion/Diagramas/RF17.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF17.png)
 
-RF18
+Lista "Ver más tarde"  
 
-![View](/Documentacion/Diagramas/RF18.png)
+![View](/Documentacion/Diagramas/casos-de-uso/RF18.png)
 
-RF19
+Cierre de sesión (Logout)  
 
-![View](/Documentacion/Diagramas/RF19.png)
-
+![View](/Documentacion/Diagramas/casos-de-uso/RF19.png)
 
 
 ## Diseño de las Bases de Datos
