@@ -1,0 +1,21 @@
+.carousel-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 1rem 0;
+  gap: 0.5rem;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none; /* Oculta la barra de scroll */
+}
+
+.carousel-container h4 {
+  color: white;
+  margin-left: 1rem;
+}
