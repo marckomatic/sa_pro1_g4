@@ -170,19 +170,6 @@
 | Postcondiciones         | Secciones visibles con su contenido correspondiente; navegación fluida por carruseles y registro de interacción para alimentar Vistos recientemente y Ver otra vez del perfil activo.                                                                                                                                                                                             |
 | Criterios de aceptación | a) Cada sección se muestra solo si tiene contenido; si no, se oculta. <br> b) Top 15 lista exactamente 15 elementos (o menos si no hay suficientes). <br> c) Recientemente agregados se ordena por fecha de alta descendente; Más populares por métricas de popularidad; Vistos recientemente por fecha de visualización; Ver otra vez según historial del perfil. <br> d) Los carruseles permiten desplazamiento y selección sin errores. |
 
-### RF-18 — Lista “Ver más tarde”
-
-| Campo                   | Contenido                                                                                                                                                                                                                                       |
-|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Descripción             | El usuario podrá agregar contenido a “Ver más tarde” y acceder a una lista dedicada con los elementos guardados para ver posteriormente.                                                                                                        |
-| Actor                   | Usuario (consumidor registrado, por perfil activo)                                                                                                                                                                                              |
-| Disparador              | Clic en “Ver más tarde” (toggle) en tarjetas o en la vista de detalle; acceso a la sección “Ver más tarde” desde la navegación.                                                                                                                |
-| Precondiciones          | Sesión iniciada; contenido existente y accesible según el plan; perfil activo seleccionado.                                                                                                                                                     |
-| Flujo básico            | 1) El usuario marca/desmarca un contenido como “Ver más tarde”. <br> 2) El sistema persiste la relación (perfil–contenido) y actualiza el estado visual. <br> 3) En la sección “Ver más tarde”, se listan los ítems guardados con opción de abrir o quitar. |
-| Postcondiciones         | Contenido añadido o removido de la lista “Ver más tarde” para el perfil activo; la sección refleja los cambios inmediatamente.                                                                                                                  |
-| Criterios de aceptación | a) No se permiten duplicados del mismo contenido por perfil. <br> b) Quitar el contenido lo elimina de la lista. <br> c) La sección “Ver más tarde” ordena por fecha de agregado (recientes primero). <br> d) Si la lista está vacía, se muestra estado informativo. |
-
-
 
 ### RF-14 — Navegación por categorías (géneros)
 
@@ -232,6 +219,19 @@
 | Flujo básico            | 1) El usuario marca/desmarca un contenido como favorito (toggle). <br> 2) El sistema persiste la relación (perfil–contenido) y actualiza el estado visual. <br> 3) En la sección “Favoritos”, se listan los ítems guardados con opciones de abrir o quitar. |
 | Postcondiciones         | Favorito añadido o removido para el perfil activo; la sección “Favoritos” refleja los cambios inmediatamente.                                                                                                                                    |
 | Criterios de aceptación | a) No se permiten duplicados del mismo contenido por perfil. <br> b) Quitar de favoritos lo elimina de la lista. <br> c) La sección “Favoritos” es accesible y muestra los ítems ordenados por fecha de agregado (recientes primero). <br> d) Si no hay favoritos, se muestra estado vacío informativo. |
+
+### RF-18 — Lista “Ver más tarde”
+
+| Campo                   | Contenido                                                                                                                                                                                                                                       |
+|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Descripción             | El usuario podrá agregar contenido a “Ver más tarde” y acceder a una lista dedicada con los elementos guardados para ver posteriormente.                                                                                                        |
+| Actor                   | Usuario (consumidor registrado, por perfil activo)                                                                                                                                                                                              |
+| Disparador              | Clic en “Ver más tarde” (toggle) en tarjetas o en la vista de detalle; acceso a la sección “Ver más tarde” desde la navegación.                                                                                                                |
+| Precondiciones          | Sesión iniciada; contenido existente y accesible según el plan; perfil activo seleccionado.                                                                                                                                                     |
+| Flujo básico            | 1) El usuario marca/desmarca un contenido como “Ver más tarde”. <br> 2) El sistema persiste la relación (perfil–contenido) y actualiza el estado visual. <br> 3) En la sección “Ver más tarde”, se listan los ítems guardados con opción de abrir o quitar. |
+| Postcondiciones         | Contenido añadido o removido de la lista “Ver más tarde” para el perfil activo; la sección refleja los cambios inmediatamente.                                                                                                                  |
+| Criterios de aceptación | a) No se permiten duplicados del mismo contenido por perfil. <br> b) Quitar el contenido lo elimina de la lista. <br> c) La sección “Ver más tarde” ordena por fecha de agregado (recientes primero). <br> d) Si la lista está vacía, se muestra estado informativo. |
+
 
 ### RF-19 — Cierre de sesión (logout)
 
