@@ -1,0 +1,30 @@
+{
+  "name": "content-service",
+  "version": "1.0.0",
+  "description": "Microservicio Content Service con Express y MySQL",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "mysql2": "^3.14.3",
+    "swagger-ui-express": "^5.0.1",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "keywords": [
+    "express",
+    "mysql",
+    "content-service",
+    "microservices"
+  ],
+  "author": "Grupo 4",
+  "license": "MIT"
+}
