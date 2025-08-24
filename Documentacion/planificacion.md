@@ -531,7 +531,7 @@ Cierre de sesión (Logout)
 #### User Service
 Gestiona datos de usuario/cliente, perfiles del hogar (máx. 5), suscripción (FREE/PREMIUM), promociones y reportes de usuarios. No guarda contraseñas (eso es del Auth Service).
 
-![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_user_service)
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_user_service2)
 
 #### Auth Service
 Gestiona identidades, credenciales, MFA, sesiones/tokens, lockout e emails de verificación. Soporta dos contextos: CONSUMER (usuarios) y BACKOFFICE (gestores/administradores). No referencia con FK a otras BDs: usa subject_id + context.
@@ -567,6 +567,7 @@ CREATE TABLE users (
   sex ENUM('M','F','X'),
   avatar_url VARCHAR(500),
   is_blocked BOOLEAN NOT NULL DEFAULT FALSE,
+  is_verified BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
   UNIQUE KEY uq_users_email_norm (email_norm)
