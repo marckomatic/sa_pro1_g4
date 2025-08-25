@@ -543,7 +543,7 @@ Gestiona identidades, credenciales, MFA, sesiones/tokens, lockout e emails de ve
 #### Content Service
 Catálogo de contenidos, géneros, medios, ventanas de disponibilidad, visibilidad por plan y soporte de carga masiva.
 
-![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service2)
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service3)
 
 
 ### Esquemas de Bases de Datos
