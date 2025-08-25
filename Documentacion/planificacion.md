@@ -436,6 +436,8 @@ Cierre de sesión (Logout)
 
 ## Diagrama de Alto Nivel del Funcionamiento del Sistema
 
+![View](./Diagramas/diagrama-bloques.png)
+
 ## Casos de Uso
 
 ### Diagrama de Alto Nivel del Sistema
