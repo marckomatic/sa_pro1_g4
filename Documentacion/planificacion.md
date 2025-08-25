@@ -848,6 +848,16 @@ CREATE TABLE content_genres (
   FOREIGN KEY (genre_id)   REFERENCES genres(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
+CREATE TABLE availability_windows (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  content_id BIGINT NOT NULL,
+  start_at DATETIME NOT NULL,
+  end_at   DATETIME NOT NULL,
+  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
+  CHECK (end_at > start_at),
+  KEY idx_avail_window (content_id, start_at, end_at)
+) ENGINE=InnoDB;
+
 CREATE TABLE plan_visibility (
   content_id BIGINT NOT NULL,
   plan_code VARCHAR(40) NOT NULL, -- FREE, PREMIUM, ...
