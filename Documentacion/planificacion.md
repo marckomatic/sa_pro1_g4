@@ -538,12 +538,12 @@ Gestiona datos de usuario/cliente, perfiles del hogar (máx. 5), suscripción (F
 #### Auth Service
 Gestiona identidades, credenciales, MFA, sesiones/tokens, lockout e emails de verificación. Soporta dos contextos: CONSUMER (usuarios) y BACKOFFICE (gestores/administradores). No referencia con FK a otras BDs: usa subject_id + context.
 
-![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_auth_service)
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_auth_service2)
 
 #### Content Service
 Catálogo de contenidos, géneros, medios, ventanas de disponibilidad, visibilidad por plan y soporte de carga masiva.
 
-![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service)
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service2)
 
 
 ### Esquemas de Bases de Datos
@@ -848,45 +848,11 @@ CREATE TABLE content_genres (
   FOREIGN KEY (genre_id)   REFERENCES genres(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
-CREATE TABLE availability_windows (
-  id BIGINT PRIMARY KEY AUTO_INCREMENT,
-  content_id BIGINT NOT NULL,
-  start_at DATETIME NOT NULL,
-  end_at   DATETIME NOT NULL,
-  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
-  CHECK (end_at > start_at),
-  KEY idx_avail_window (content_id, start_at, end_at)
-) ENGINE=InnoDB;
-
 CREATE TABLE plan_visibility (
   content_id BIGINT NOT NULL,
   plan_code VARCHAR(40) NOT NULL, -- FREE, PREMIUM, ...
   PRIMARY KEY (content_id, plan_code),
   FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
-
--- carga masiva
-CREATE TABLE import_batches (
-  id BIGINT PRIMARY KEY AUTO_INCREMENT,
-  source_filename VARCHAR(255),
-  source_format ENUM('CSV','XLSX','JSON') NOT NULL,
-  uploader_ref VARCHAR(64),
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  inserted_count INT NOT NULL DEFAULT 0,
-  updated_count  INT NOT NULL DEFAULT 0,
-  rejected_count INT NOT NULL DEFAULT 0
-) ENGINE=InnoDB;
-
-CREATE TABLE `import_results` (
-  `id` BIGINT PRIMARY KEY AUTO_INCREMENT,
-  `batch_id` BIGINT NOT NULL,
-  `row_number` INT NOT NULL,
-  `status` ENUM('INSERTED','UPDATED','REJECTED') NOT NULL,
-  `message` TEXT,
-  `content_id` BIGINT NULL,
-  FOREIGN KEY (`batch_id`)  REFERENCES `import_batches`(`id`) ON DELETE CASCADE,
-  FOREIGN KEY (`content_id`) REFERENCES `contents`(`id`) ON DELETE SET NULL,
-  KEY `idx_ir_batch` (`batch_id`)
 ) ENGINE=InnoDB;
 
 -- semillas de ejemplo
