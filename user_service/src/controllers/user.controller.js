@@ -56,7 +56,7 @@ class userController {
             const result = await UserService.validate(email, password);
         
             if(result && result.length > 0){
-                res.status(200).json(result);
+                res.status(200).json(result[0]);
             }else{
                 res.status(404).send({"error" : 'User not found'});
             }

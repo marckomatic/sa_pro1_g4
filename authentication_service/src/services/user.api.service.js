@@ -22,7 +22,7 @@ export const createUser = async (data) => {
     const response = await axios.post(url , data);
     return response.data;
   } catch (error) {
-    throw new Error(error.response.data.error || 'Error al crear el usuario');
+    throw new Error(error.response.error || 'Error al crear el usuario');
   }
 };
 
@@ -36,9 +36,9 @@ export const validateUserCredentials = async (email, password) => {
   try {
     // Hacemos un POST a 'http://localhost:4002/api/users/validate'
     // Este endpoint en users-service debe verificar email y contraseña.
-    const response = await axios.post(`${USERS_API_URL}/validate`, { email, password });
+    const response = await axios.post(`${USERS_API_URL}/users/validate`, { email, password });
     return response.data; // Debería devolver el { id, email } del usuario
   } catch (error) {
-    throw new Error(error.response.data.message || 'Credenciales inválidas');
+    throw new Error(error.response.error || 'Credenciales inválidas');
   }
 };

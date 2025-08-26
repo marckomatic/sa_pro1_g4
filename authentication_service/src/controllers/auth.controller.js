@@ -22,7 +22,7 @@ export const register = async (req, res, next) => {
   }
 };
 
-export const login = async (req, res) => {
+export const login = async (req, res, next) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
@@ -32,14 +32,14 @@ export const login = async (req, res) => {
   try {
     // 3. Llama al servicio para validar las credenciales
     const user = await UserAPIService.validateUserCredentials(email, password);
-
+    console.log(user)
     // --- PRÓXIMOS PASOS ---
     // Si el usuario es válido, aquí es donde generaremos los tokens.
     // const { accessToken, refreshToken } = TokenService.generateTokens({ id: user.id });
     // await TokenService.saveRefreshToken(user.id, refreshToken);
     // ----------------------
 
-    res.json({ message: `Login exitoso para el usuario con ID: ${user.id}` });
+    res.json({ id: user.id, email: user.email, name: user.first_name, lastname: user.last_name });
   } catch (error) {
     next(error);
 
