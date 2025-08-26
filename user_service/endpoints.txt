@@ -1,0 +1,54 @@
+usuarios
+GET: /api/users
+GET: /api/users/:id
+POST: /api/users
+PUT: /api/users/:id
+DELETE: /api/users/:id
+
+perfiles
+GET: /api/users/:userId/profiles
+POST: /api/users/:userId/profiles
+DELETE: /api/profiles/:id
+
+suscripciones
+GET: /api/users/:userId/subscriptions
+POST: /api/subscriptions
+PUT: /api/subscriptions/:id
+DELETE: /api/subscriptions/:id
+
+pagos
+POST: /api/subscriptions/:subscriptionId/payments
+GET: /api/subscriptions/:subscriptionId/payments
+PUT: /api/payments/:id
+
+promociones
+POST: /api/promotions
+GET: /api/promotions
+GET: /api/promotions/:id
+PUT: /api/promotions/:id
+PUT: /api/promotions/:id/deactivate
+
+asignacion promociones
+POST: /api/promotion-assignments
+GET: /api/users/:userId/promotions
+DELETE: /api/promotion-assignments/:id
+GET: /api/promotions/:promotionId/users
+
+afinidades
+POST: /api/user-affinities
+GET: /api/users/:userId/reports
+DELETE: /api/user-affinities/:userId/:category_code
+
+reportes de usuario
+POST: /api/user-reports
+GET: /api/users/:userId/reports
+GET: /api/user-reports/:id
+PUT: /api/user-reports/:id/status
+DELETE: /api/user-reports/:id
+GET: /api/user-reports?status=...
+
+acciones sobre reportes
+POST: /api/report-actions
+GET: /api/reports/:reportId/actions
+GET: /api/report-actions/:id
+DELETE: /api/report-actions/:id
