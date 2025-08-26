@@ -432,9 +432,7 @@ Cierre de sesión (Logout)
 
 ## Contratos de Microservicios
 
-
-
-### Content Services:
+### Definición de API para Content Services:
 
 
 ```bash
@@ -826,7 +824,7 @@ components:
 
 
 
-### Definición de API para cada Microservicio
+
 
 ## Diagrama de Alto Nivel del Funcionamiento del Sistema
 
