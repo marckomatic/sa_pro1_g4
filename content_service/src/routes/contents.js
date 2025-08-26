@@ -2,6 +2,16 @@ import { Router } from 'express';
 import { pool } from '../db.js';
 export const router = Router();
 
+
+// 🔹 Helper: ISO -> 'YYYY-MM-DD HH:MM:SS'
+function toMySqlDateTime(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.valueOf())) throw new Error(`Fecha inválida: ${iso}`);
+  return d.toISOString().slice(0, 19).replace('T', ' ');
+}
+
+
+
 /**
  * POST /contents
  * body: { title, synopsis?, released_at?, classification?, language?, duration_minutes?, is_recommended?,
@@ -38,10 +48,30 @@ router.post('/', async (req, res) => {
       await conn.query('INSERT INTO plan_visibility(content_id, plan_code) VALUES ?', [vals]);
     }
 
+
+    
+    /*
     if (availability.length) {
       const vals = availability.map(a => [contentId, a.start_at, a.end_at]);
       await conn.query('INSERT INTO availability_windows(content_id, start_at, end_at) VALUES ?', [vals]);
     }
+      */
+
+
+    if (availability.length) {
+      const vals = availability.map(a => [
+        contentId,
+        toMySqlDateTime(a.start_at),
+        toMySqlDateTime(a.end_at)
+      ]);
+      await conn.query(
+        'INSERT INTO availability_windows(content_id, start_at, end_at) VALUES ?',
+        [vals]
+      );
+    }
+
+
+
 
     if (media.length) {
       const vals = media.map(m => [contentId, m.type, m.url, m.sort_order ?? 0]);

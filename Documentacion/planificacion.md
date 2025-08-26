@@ -543,7 +543,7 @@ Gestiona identidades, credenciales, MFA, sesiones/tokens, lockout e emails de ve
 #### Content Service
 Catálogo de contenidos, géneros, medios, ventanas de disponibilidad, visibilidad por plan y soporte de carga masiva.
 
-![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service3)
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service4)
 
 
 ### Esquemas de Bases de Datos
@@ -863,6 +863,30 @@ CREATE TABLE plan_visibility (
   plan_code VARCHAR(40) NOT NULL, -- FREE, PREMIUM, ...
   PRIMARY KEY (content_id, plan_code),
   FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- carga masiva
+CREATE TABLE import_batches (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  source_filename VARCHAR(255),
+  source_format ENUM('CSV','XLSX','JSON') NOT NULL,
+  uploader_ref VARCHAR(64),
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  inserted_count INT NOT NULL DEFAULT 0,
+  updated_count  INT NOT NULL DEFAULT 0,
+  rejected_count INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+
+CREATE TABLE `import_results` (
+  `id` BIGINT PRIMARY KEY AUTO_INCREMENT,
+  `batch_id` BIGINT NOT NULL,
+  `row_number` INT NOT NULL,
+  `status` ENUM('INSERTED','UPDATED','REJECTED') NOT NULL,
+  `message` TEXT,
+  `content_id` BIGINT NULL,
+  FOREIGN KEY (`batch_id`)  REFERENCES `import_batches`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`content_id`) REFERENCES `contents`(`id`) ON DELETE SET NULL,
+  KEY `idx_ir_batch` (`batch_id`)
 ) ENGINE=InnoDB;
 
 -- semillas de ejemplo
