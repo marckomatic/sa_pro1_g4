@@ -116,6 +116,7 @@ router.get('/recommended', async (req, res) => {
   res.json({ id: item.id, title: item.title, synopsis: item.synopsis, poster_url: item.poster_url });
 });
 
+// GET /catalog/search?q=texto&plan=FREE
 router.get('/search', async (req, res) => {
   const plan = req.query.plan || 'FREE';
   const q = (req.query.q || '').trim();
@@ -125,9 +126,15 @@ router.get('/search', async (req, res) => {
     `SELECT DISTINCT
         c.id,
         c.title,
-        (SELECT url FROM media_assets ma
-          WHERE ma.content_id = c.id AND ma.type = 'poster'
-          ORDER BY ma.sort_order ASC LIMIT 1) AS poster_url
+        c.created_at,
+        COALESCE(
+          (SELECT url FROM media_assets ma
+            WHERE ma.content_id = c.id AND ma.type = 'poster'
+            ORDER BY ma.sort_order ASC LIMIT 1),
+          (SELECT url FROM media_assets ma
+            WHERE ma.content_id = c.id
+            ORDER BY ma.sort_order ASC LIMIT 1)
+        ) AS poster_url
      FROM contents c
      JOIN availability_windows aw ON aw.content_id = c.id
      JOIN plan_visibility pv ON pv.content_id = c.id
@@ -138,5 +145,6 @@ router.get('/search', async (req, res) => {
      LIMIT 50`,
     [q, q, plan]
   );
-  res.json(rows.map(({ id, title, poster_url }) => ({ id, title, poster_url })));
+
+  res.json(rows.map(({ id, title, poster_url, created_at }) => ({ id, title, poster_url, created_at })));
 });
