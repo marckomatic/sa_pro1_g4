@@ -1603,6 +1603,25 @@ ON DUPLICATE KEY UPDATE added_at = added_at;
 ![Diagrama de arquitectura](./Diagramas/Diagrama_Arquitectura.png)
 
 
+## MISCELANEO: Implementación de mejoras y funcionalidades recomendadas
+
+### 1. Buscar película por nombre
+
+Se propuso esta mejora para que el usuario pueda buscar películas por su nombre en un buscador, ya que esa funcionalidad no se describía como tal en el enunciado, de esta forma, el usuario podrá encontrar de una forma más rápida y fácil una película por su nombre.
+
+### 2. Listar películas por género
+
+Se propuso esta mejora para que el usuario pueda ver el listado de películas por género (comedia, drama, terror, etc), ya que en el enunciado no se especificaba como tal esa funcionalidad, sino que solo se especificaba otras formas de listar películas como vistas recientemente, populares, favoritos, pero nunca por género. De esta forma, el usuario puede ver películas según sus intereses.
+
+### 3. Guardar imágenes en un repositorio remoto
+
+Debido a la fuerte necesidad de tener siempre disponibilidad de las películas, se recomienda implementar una funcionalidad de guardar las películas en un repositorio remoto en un bucket de S2 de Amazon u otro repositorio para ahorrar ancho de banda y poder tener mayor disponibilidad de la descarga de películas. 
+
+### 4. Crear nuevo género
+
+Desde el punto de vista del administrador, este podrá crear nuevos géneros que considere conveniente.
+
+
 ## Metodología Ágil Utilizada
 
 ### Explicación de la Metodología Ágil Aplicada (Scrum, Kanban, etc.)
