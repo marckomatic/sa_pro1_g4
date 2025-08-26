@@ -12,6 +12,8 @@ router.get('/users/:id', UserController.getUserById);
 // crear usuario (opcional con perfil)
 router.post('/users', UserController.createUser);
 
+router.post('/users/validate', UserController.validateUser);
+
 // actualizar usuario
 router.put('/users/:id', UserController.updateUser);
 

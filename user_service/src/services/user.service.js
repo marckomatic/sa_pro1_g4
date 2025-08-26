@@ -19,6 +19,16 @@ class UserService {
         }
     }
 
+    static async validate(email, password) {
+        try {
+            // crear usuario
+            const user = await User.validateUser(email, password)
+            return user
+        } catch (error) {
+            throw new Error(`Error validando usuario: ${error.message}`)            
+        }
+    }
+
     // listar todos los usuarios (con perfiles)
     static async getAllUsers() {
         try {

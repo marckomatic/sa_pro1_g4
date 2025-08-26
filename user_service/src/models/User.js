@@ -24,17 +24,29 @@ exports.createUser = async (data) => {
         address,
         birthdate,
         sex,
-        avatar_url
+        avatar_url, 
+        password
     } = data
 
     const [result] = await pool.query(
         `insert into users
-         (first_name, last_name, email, phone, department, city, address, birthdate, sex, avatar_url)
-         values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-         [first_name, last_name, email, phone, department, city, address, birthdate, sex, avatar_url]
+         (first_name, last_name, email, phone, department, city, address, birthdate, sex, avatar_url, password)
+         values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         [first_name, last_name, email, phone, department, city, address, birthdate, sex, avatar_url, password]
     )
 
     return { id: result.insertId, ...data }
+}
+
+
+exports.validateUser = async (email, password) => {
+
+    const [result] = await pool.query(
+        `select * from users
+         where email = ? and password = ?`,
+         [email, password]
+    )
+    return result;
 }
 
 // actualizar usuario

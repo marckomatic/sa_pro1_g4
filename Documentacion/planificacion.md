@@ -432,7 +432,406 @@ Cierre de sesión (Logout)
 
 ## Contratos de Microservicios
 
-### Definición de API para cada Microservicio
+### Definición de API para User Services:
+
+
+### Definición de API para Auth Services:
+
+
+### Definición de API para Content Services:
+
+1. Swager: http://localhost:3002/docs/
+
+```bash
+openapi: 3.0.3
+info:
+  title: Content Service API
+  version: 1.0.0
+  description: Catálogo de contenidos, géneros, ventanas de disponibilidad y visibilidad por plan.
+servers:
+  - url: http://localhost:3002
+paths:
+  /genres:
+    get:
+      summary: Listar géneros activos
+      tags: [Genres]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Genre' }}}}}
+    post:
+      summary: Crear género
+      tags: [Genres]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, properties: { name: { type: string }}, required: [name] } } }
+      responses: { '201': { description: Created } }
+
+  /contents:
+    post:
+      summary: Crear contenido con relaciones
+      tags: [Contents]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentCreate'
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { type: object, properties: { id: { type: integer, format: int64 }}, required: [id] }}}}
+
+  /contents/{id}:
+    get:
+      summary: Detalle de contenido
+      tags: [Contents]
+      parameters:
+        - in: path; name: id; required: true; schema: { type: integer, format: int64 }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ContentDetail' }}}}
+    patch:
+      summary: Editar campos simples
+      tags: [Contents]
+      parameters: [ { in: path, name: id, required: true, schema: { type: integer, format: int64 } } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, additionalProperties: true } } }
+      responses: { '200': { description: Updated } }
+
+  /contents/{id}/allowed:
+    get:
+      summary: Chequear disponibilidad/plan
+      tags: [Contents]
+      parameters:
+        - in: path; name: id; required: true; schema: { type: integer, format: int64 }
+        - in: query; name: plan; required: true; schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { allowed: { type: boolean }}, required: [allowed] }}}}
+
+  /contents/{id}/visibility/{plan}:
+    post:
+      summary: Asignar visibilidad por plan
+      tags: [Relations]
+      parameters:
+        - in: path; name: id; required: true; schema: { type: integer, format: int64 }
+        - in: path; name: plan; required: true; schema: { type: string }
+      responses: { '201': { description: Created } }
+    delete:
+      summary: Quitar visibilidad por plan
+      tags: [Relations]
+      parameters:
+        - in: path; name: id; required: true; schema: { type: integer, format: int64 }
+        - in: path; name: plan; required: true; schema: { type: string }
+      responses: { '204': { description: No Content } }
+
+  /contents/{id}/availability:
+    post:
+      summary: Agregar ventana de disponibilidad
+      tags: [Relations]
+      parameters: [ { in: path, name: id, required: true, schema: { type: integer, format: int64 } } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/AvailabilityWindowCreate' } } }
+      responses: { '201': { description: Created } }
+
+  /catalog/top15:
+    get:
+      summary: Carrusel Top 15
+      tags: [Catalog]
+      parameters: [ { in: query, name: plan, schema: { type: string, enum: [FREE, PREMIUM] }, required: true } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ContentItem' }}}}}
+  /catalog/popular:
+    get:
+      summary: Carrusel Más populares
+      tags: [Catalog]
+      parameters: [ { in: query, name: plan, schema: { type: string, enum: [FREE, PREMIUM] }, required: true } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ContentItem' }}}}}
+  /catalog/recent:
+    get:
+      summary: Carrusel Recientemente agregados
+      tags: [Catalog]
+      parameters: [ { in: query, name: plan, schema: { type: string, enum: [FREE, PREMIUM] }, required: true } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ContentRecent' }}}}}
+  /catalog/genre/{genreId}:
+    get:
+      summary: Listado por género
+      tags: [Catalog]
+      parameters:
+        - in: path; name: genreId; required: true; schema: { type: integer, format: int64 }
+        - in: query; name: plan; required: true; schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ContentItem' }}}}}
+  /catalog/recommended:
+    get:
+      summary: Recomendación destacada en portada
+      tags: [Catalog]
+      parameters: [ { in: query, name: plan, required: true, schema: { type: string, enum: [FREE, PREMIUM] } } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { oneOf: [ { $ref: '#/components/schemas/ContentDetail' }, { type: 'null' } ] }}}}
+  /catalog/search:
+    get:
+      summary: Búsqueda por texto
+      tags: [Catalog]
+      parameters:
+        - in: query; name: q; required: true; schema: { type: string }
+        - in: query; name: plan; required: true; schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ContentItem' }}}}}
+
+  /profiles/{profileId}/recently-viewed:
+    get:
+      summary: Listar contenidos vistos recientemente
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 20 }
+        - name: plan
+          in: query
+          required: false
+          schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200':
+          description: Lista de vistos recientemente
+    post:
+      summary: Registrar vista reciente
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content_id:
+                  type: integer
+      responses:
+        '201':
+          description: Vista registrada
+
+  /profiles/{profileId}/watch-again:
+    get:
+      summary: Listar contenidos para "Ver otra vez"
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 20 }
+        - name: plan
+          in: query
+          required: false
+          schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200':
+          description: Lista de contenidos completados
+    post:
+      summary: Registrar contenido como completado
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content_id:
+                  type: integer
+      responses:
+        '201':
+          description: Completado registrado
+
+  /profiles/{profileId}/favorites:
+    get:
+      summary: Listar favoritos de un perfil
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 20 }
+        - name: plan
+          in: query
+          required: false
+          schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200':
+          description: Lista de favoritos
+    post:
+      summary: Agregar contenido a favoritos
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content_id:
+                  type: integer
+      responses:
+        '201':
+          description: Agregado a favoritos
+
+  /profiles/{profileId}/favorites/{contentId}:
+    delete:
+      summary: Quitar de favoritos
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: contentId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204':
+          description: Eliminado de favoritos
+
+  /profiles/{profileId}/watch-later:
+    get:
+      summary: Listar "Ver luego"
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 20 }
+        - name: plan
+          in: query
+          required: false
+          schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200':
+          description: Lista de "Ver luego"
+    post:
+      summary: Agregar contenido a "Ver luego"
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content_id:
+                  type: integer
+      responses:
+        '201':
+          description: Agregado a "Ver luego"
+
+  /profiles/{profileId}/watch-later/{contentId}:
+    delete:
+      summary: Quitar de "Ver luego"
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: contentId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204':
+          description: Eliminado de "Ver luego"
+
+
+
+components:
+  schemas:
+    Genre:
+      type: object
+      properties: { id: { type: integer, format: int64 }, name: { type: string } }
+    MediaAsset:
+      type: object
+      properties: { id: { type: integer, format: int64 }, type: { type: string }, url: { type: string }, sort_order: { type: integer } }
+    AvailabilityWindowCreate:
+      type: object
+      required: [start_at, end_at]
+      properties: { start_at: { type: string, format: date-time }, end_at: { type: string, format: date-time } }
+    ContentItem:
+      type: object
+      properties: { id: { type: integer, format: int64 }, title: { type: string } }
+    ContentRecent:
+      allOf:
+        - $ref: '#/components/schemas/ContentItem'
+        - type: object
+          properties: { created_at: { type: string, format: date-time } }
+    ContentCreate:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string }
+        synopsis: { type: string }
+        released_at: { type: string, format: date }
+        classification: { type: string }
+        language: { type: string }
+        duration_minutes: { type: integer }
+        is_recommended: { type: boolean }
+        genres: { type: array, items: { type: integer } }
+        plans: { type: array, items: { type: string } }
+        availability:
+          type: array
+          items: { $ref: '#/components/schemas/AvailabilityWindowCreate' }
+        media:
+          type: array
+          items:
+            type: object
+            required: [type, url]
+            properties: { type: { type: string, enum: [poster, still, backdrop] }, url: { type: string }, sort_order: { type: integer } }
+    ContentDetail:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        title: { type: string }
+        synopsis: { type: string }
+        released_at: { type: string, format: date }
+        classification: { type: string }
+        language: { type: string }
+        duration_minutes: { type: integer }
+        is_recommended: { type: boolean }
+        popularity_score: { type: integer }
+        genres: { type: array, items: { $ref: '#/components/schemas/Genre' } }
+        media: { type: array, items: { $ref: '#/components/schemas/MediaAsset' } }
+        availability: { type: array, items: { $ref: '#/components/schemas/AvailabilityWindowCreate' } }
+        plans: { type: array, items: { type: string } }
+
+```
+
+
+
+
 
 ## Diagrama de Alto Nivel del Funcionamiento del Sistema
 
@@ -538,12 +937,12 @@ Gestiona datos de usuario/cliente, perfiles del hogar (máx. 5), suscripción (F
 #### Auth Service
 Gestiona identidades, credenciales, MFA, sesiones/tokens, lockout e emails de verificación. Soporta dos contextos: CONSUMER (usuarios) y BACKOFFICE (gestores/administradores). No referencia con FK a otras BDs: usa subject_id + context.
 
-![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_auth_service)
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_auth_service2)
 
 #### Content Service
 Catálogo de contenidos, géneros, medios, ventanas de disponibilidad, visibilidad por plan y soporte de carga masiva.
 
-![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service)
+![View](/Documentacion/Diagramas/modelo-entidad-relacion/erd_content_service4)
 
 
 ### Esquemas de Bases de Datos
@@ -800,6 +1199,7 @@ INSERT IGNORE INTO roles(code,name) VALUES ('ADMIN','Administrador'),('CONTENT_M
 
 #### Content Service
 ```sql
+
 CREATE DATABASE IF NOT EXISTS content_db
   DEFAULT CHARACTER SET utf8mb4
   DEFAULT COLLATE utf8mb4_0900_ai_ci;
@@ -830,6 +1230,16 @@ CREATE TABLE contents (
   KEY idx_content_popularity (popularity_score)
 ) ENGINE=InnoDB;
 
+CREATE TABLE availability_windows (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  content_id BIGINT NOT NULL,
+  start_at DATETIME NOT NULL,
+  end_at   DATETIME NOT NULL,
+  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
+  CHECK (end_at > start_at),
+  KEY idx_avail_window (content_id, start_at, end_at)
+) ENGINE=InnoDB;
+
 CREATE TABLE media_assets (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   content_id BIGINT NOT NULL,
@@ -846,16 +1256,6 @@ CREATE TABLE content_genres (
   PRIMARY KEY (content_id, genre_id),
   FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
   FOREIGN KEY (genre_id)   REFERENCES genres(id) ON DELETE RESTRICT
-) ENGINE=InnoDB;
-
-CREATE TABLE availability_windows (
-  id BIGINT PRIMARY KEY AUTO_INCREMENT,
-  content_id BIGINT NOT NULL,
-  start_at DATETIME NOT NULL,
-  end_at   DATETIME NOT NULL,
-  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
-  CHECK (end_at > start_at),
-  KEY idx_avail_window (content_id, start_at, end_at)
 ) ENGINE=InnoDB;
 
 CREATE TABLE plan_visibility (
@@ -891,6 +1291,316 @@ CREATE TABLE `import_results` (
 
 -- semillas de ejemplo
 INSERT IGNORE INTO genres(name) VALUES ('Acción'),('Comedia'),('Drama');
+
+-- 1) Vistos recientemente (una fila por perfil + contenido, se actualiza el timestamp)
+CREATE TABLE IF NOT EXISTS profile_recent_views (
+  profile_id   BIGINT NOT NULL,
+  content_id   BIGINT NOT NULL,
+  last_viewed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (profile_id, content_id),
+  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
+  KEY idx_recent_last_viewed (profile_id, last_viewed_at DESC)
+) ENGINE=InnoDB;
+
+-- 2) Ver otra vez (cuando el usuario terminó de ver; mostramos ordenado por cuándo terminó)
+CREATE TABLE IF NOT EXISTS profile_watch_again (
+  profile_id   BIGINT NOT NULL,
+  content_id   BIGINT NOT NULL,
+  completed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (profile_id, content_id),
+  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
+  KEY idx_watchagain_completed (profile_id, completed_at DESC)
+) ENGINE=InnoDB;
+
+-- 3) Favoritos (toggle)
+CREATE TABLE IF NOT EXISTS profile_favorites (
+  profile_id   BIGINT NOT NULL,
+  content_id   BIGINT NOT NULL,
+  added_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (profile_id, content_id),
+  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
+  KEY idx_fav_added (profile_id, added_at DESC)
+) ENGINE=InnoDB;
+
+-- 4) Ver luego (toggle)
+CREATE TABLE IF NOT EXISTS profile_watch_later (
+  profile_id   BIGINT NOT NULL,
+  content_id   BIGINT NOT NULL,
+  added_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (profile_id, content_id),
+  FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE,
+  KEY idx_later_added (profile_id, added_at DESC)
+) ENGINE=InnoDB;
+
+-- =========================================================
+-- CONTENT_DB — SEED DATA
+-- (asume que ya creaste el esquema y tablas que pegaste)
+-- =========================================================
+
+-- ---------- Géneros adicionales ----------
+INSERT IGNORE INTO genres(name) VALUES
+  ('Ciencia ficción'),('Thriller'),('Romance'),
+  ('Animación'),('Documental');
+
+-- ---------- Contenidos ----------
+-- Nota: popularidad variada y algunos recomendados
+INSERT INTO contents
+  (title, synopsis, released_at, classification, language, duration_minutes, is_recommended, popularity_score)
+VALUES
+  ('Horizonte Rojo', 'Exploración en Marte y dilemas éticos.', '2024-06-10', 'PG-13', 'Español', 118, 1, 95),
+  ('Risa a Medianoche', 'Comedia de enredos en una radio nocturna.', '2023-11-02', 'PG', 'Español', 102, 0, 72),
+  ('Sombras de la Ciudad', 'Thriller policíaco en una megaurbe.', '2022-09-20', 'R', 'Español', 126, 0, 88),
+  ('Amor en Ruta', 'Dos desconocidos recorren Centroamérica.', '2021-02-14', 'PG', 'Español', 110, 0, 64),
+  ('Bits Animados', 'Cortos de animación experimentales.', '2020-07-07', 'G', 'Inglés', 80, 0, 53),
+  ('Verdad Oculta', 'Documental sobre periodismo de investigación.', '2023-03-05', 'PG', 'Español', 94, 0, 77),
+  ('Retorno al 99', 'Nostalgia y bandas sonoras de finales de los 90.', '2019-12-01', 'PG-13', 'Español', 105, 0, 41),
+  ('Código Fantasma', 'Hackers vs. corporación de IA.', '2025-01-15', 'PG-13', 'Inglés', 121, 1, 90),
+  ('Risas en Familia', 'Antología de sketches familiares.', '2022-04-01', 'G', 'Español', 95, 0, 60),
+  ('Bajo Cero', 'Supervivencia en la Antártida.', '2024-01-22', 'PG-13', 'Inglés', 112, 0, 84);
+
+-- ---------- Relación contenidos ↔ géneros ----------
+-- Usamos INSERT ... SELECT para evitar IDs mágicos
+-- Horizonte Rojo -> Ciencia ficción / Drama
+INSERT INTO content_genres (content_id, genre_id)
+SELECT c.id, g.id FROM contents c, genres g
+WHERE c.title='Horizonte Rojo' AND g.name IN ('Ciencia ficción','Drama');
+
+-- Risa a Medianoche -> Comedia
+INSERT INTO content_genres (content_id, genre_id)
+SELECT c.id, g.id FROM contents c, genres g
+WHERE c.title='Risa a Medianoche' AND g.name IN ('Comedia');
+
+-- Sombras de la Ciudad -> Thriller / Drama
+INSERT INTO content_genres (content_id, genre_id)
+SELECT c.id, g.id FROM contents c, genres g
+WHERE c.title='Sombras de la Ciudad' AND g.name IN ('Thriller','Drama');
+
+-- Amor en Ruta -> Romance / Drama
+INSERT INTO content_genres (content_id, genre_id)
+SELECT c.id, g.id FROM contents c, genres g
+WHERE c.title='Amor en Ruta' AND g.name IN ('Romance','Drama');
+
+-- Bits Animados -> Animación
+INSERT INTO content_genres (content_id, genre_id)
+SELECT c.id, g.id FROM contents c, genres g
+WHERE c.title='Bits Animados' AND g.name IN ('Animación');
+
+-- Verdad Oculta -> Documental
+INSERT INTO content_genres (content_id, genre_id)
+SELECT c.id, g.id FROM contents c, genres g
+WHERE c.title='Verdad Oculta' AND g.name IN ('Documental');
+
+-- Retorno al 99 -> Drama / Comedia
+INSERT INTO content_genres (content_id, genre_id)
+SELECT c.id, g.id FROM contents c, genres g
+WHERE c.title='Retorno al 99' AND g.name IN ('Drama','Comedia');
+
+-- Código Fantasma -> Ciencia ficción / Acción / Thriller
+INSERT INTO content_genres (content_id, genre_id)
+SELECT c.id, g.id FROM contents c, genres g
+WHERE c.title='Código Fantasma' AND g.name IN ('Ciencia ficción','Acción','Thriller');
+
+-- Risas en Familia -> Comedia
+INSERT INTO content_genres (content_id, genre_id)
+SELECT c.id, g.id FROM contents c, genres g
+WHERE c.title='Risas en Familia' AND g.name IN ('Comedia');
+
+-- Bajo Cero -> Thriller / Documental (docudrama)
+INSERT INTO content_genres (content_id, genre_id)
+SELECT c.id, g.id FROM contents c, genres g
+WHERE c.title='Bajo Cero' AND g.name IN ('Thriller','Documental');
+
+-- ---------- Media assets (posters/backdrops) ----------
+INSERT INTO media_assets (content_id, type, url, sort_order)
+SELECT id, 'poster', CONCAT('https://picsum.photos/seed/', REPLACE(title,' ','_'), '/400'), 0 FROM contents;
+INSERT INTO media_assets (content_id, type, url, sort_order)
+SELECT id, 'backdrop', CONCAT('https://picsum.photos/seed/', REPLACE(title,' ','_'), '/800/300'), 1 FROM contents;
+
+-- ---------- Ventanas de disponibilidad ----------
+-- Vigentes ahora (3 meses)
+INSERT INTO availability_windows (content_id, start_at, end_at)
+SELECT id, NOW(), DATE_ADD(NOW(), INTERVAL 90 DAY)
+FROM contents WHERE title IN ('Horizonte Rojo','Sombras de la Ciudad','Verdad Oculta','Bajo Cero');
+
+-- Vencidas (para probar que NO aparecen)
+INSERT INTO availability_windows (content_id, start_at, end_at)
+SELECT id, DATE_SUB(NOW(), INTERVAL 180 DAY), DATE_SUB(NOW(), INTERVAL 30 DAY)
+FROM contents WHERE title IN ('Retorno al 99');
+
+-- Futuras (aún no visibles)
+INSERT INTO availability_windows (content_id, start_at, end_at)
+SELECT id, DATE_ADD(NOW(), INTERVAL 7 DAY), DATE_ADD(NOW(), INTERVAL 120 DAY)
+FROM contents WHERE title IN ('Código Fantasma');
+
+-- Mixtas (dos ventanas: una vencida + una vigente)
+-- Risa a Medianoche: vencida
+INSERT INTO availability_windows (content_id, start_at, end_at)
+SELECT id, DATE_SUB(NOW(), INTERVAL 90 DAY), DATE_SUB(NOW(), INTERVAL 10 DAY)
+FROM contents WHERE title='Risa a Medianoche';
+-- y vigente
+INSERT INTO availability_windows (content_id, start_at, end_at)
+SELECT id, DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 45 DAY)
+FROM contents WHERE title='Risa a Medianoche';
+
+-- Vigente corta (15 días)
+INSERT INTO availability_windows (content_id, start_at, end_at)
+SELECT id, DATE_SUB(NOW(), INTERVAL 2 DAY), DATE_ADD(NOW(), INTERVAL 13 DAY)
+FROM contents WHERE title='Amor en Ruta';
+
+-- Vigente larga (1 año)
+INSERT INTO availability_windows (content_id, start_at, end_at)
+SELECT id, DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_ADD(NOW(), INTERVAL 355 DAY)
+FROM contents WHERE title IN ('Bits Animados','Risas en Familia');
+
+-- ---------- Visibilidad por plan ----------
+-- FREE solamente
+INSERT INTO plan_visibility (content_id, plan_code)
+SELECT id, 'FREE' FROM contents
+WHERE title IN ('Risa a Medianoche','Bits Animados','Risas en Familia');
+
+-- PREMIUM solamente
+INSERT INTO plan_visibility (content_id, plan_code)
+SELECT id, 'PREMIUM' FROM contents
+WHERE title IN ('Sombras de la Ciudad','Bajo Cero');
+
+-- Ambos planes
+INSERT INTO plan_visibility (content_id, plan_code)
+SELECT id, 'FREE' FROM contents
+WHERE title IN ('Horizonte Rojo','Amor en Ruta','Verdad Oculta','Retorno al 99','Código Fantasma');
+INSERT INTO plan_visibility (content_id, plan_code)
+SELECT id, 'PREMIUM' FROM contents
+WHERE title IN ('Horizonte Rojo','Amor en Ruta','Verdad Oculta','Retorno al 99','Código Fantasma');
+
+-- ---------- Carga masiva (batch de ejemplo) ----------
+INSERT INTO import_batches (source_filename, source_format, uploader_ref)
+VALUES ('import_2025_08_24.csv','CSV','mgr-42');
+
+-- 1) INSERTED
+INSERT INTO import_results (`batch_id`, `row_number`, `status`, `message`, `content_id`)
+VALUES (
+  (SELECT id FROM import_batches WHERE source_filename='import_2025_08_24.csv' LIMIT 1),
+  1, 'INSERTED', 'OK',
+  (SELECT id FROM contents WHERE title='Horizonte Rojo' LIMIT 1)
+);
+
+-- 2) UPDATED
+INSERT INTO import_results (`batch_id`, `row_number`, `status`, `message`, `content_id`)
+VALUES (
+  (SELECT id FROM import_batches WHERE source_filename='import_2025_08_24.csv' LIMIT 1),
+  2, 'UPDATED', 'Sinopsis actualizada',
+  (SELECT id FROM contents WHERE title='Sombras de la Ciudad' LIMIT 1)
+);
+
+-- 3) REJECTED (sin content_id)
+INSERT INTO import_results (`batch_id`, `row_number`, `status`, `message`, `content_id`)
+VALUES (
+  (SELECT id FROM import_batches WHERE source_filename='import_2025_08_24.csv' LIMIT 1),
+  3, 'REJECTED', 'Título vacío', NULL
+);
+
+-- =========================================================
+-- Perfiles de ejemplo (solo IDs numéricos; no hay FK aquí)
+-- Usaremos: 101 y 102
+-- =========================================================
+
+-- ============================
+-- 1) Vistos recientemente
+-- ============================
+-- Perfil 101: vio Horizonte Rojo, Risa a Medianoche, Sombras de la Ciudad
+INSERT INTO profile_recent_views (profile_id, content_id, last_viewed_at)
+SELECT 101, c.id, DATE_SUB(NOW(), INTERVAL 10 MINUTE)
+FROM contents c WHERE c.title = 'Horizonte Rojo'
+UNION ALL
+SELECT 101, c.id, DATE_SUB(NOW(), INTERVAL 1 HOUR)
+FROM contents c WHERE c.title = 'Risa a Medianoche'
+UNION ALL
+SELECT 101, c.id, DATE_SUB(NOW(), INTERVAL 1 DAY)
+FROM contents c WHERE c.title = 'Sombras de la Ciudad'
+ON DUPLICATE KEY UPDATE last_viewed_at = VALUES(last_viewed_at);
+
+-- Perfil 102: vio Amor en Ruta, Verdad Oculta, Bajo Cero
+INSERT INTO profile_recent_views (profile_id, content_id, last_viewed_at)
+SELECT 102, c.id, DATE_SUB(NOW(), INTERVAL 5 MINUTE)
+FROM contents c WHERE c.title = 'Amor en Ruta'
+UNION ALL
+SELECT 102, c.id, DATE_SUB(NOW(), INTERVAL 45 MINUTE)
+FROM contents c WHERE c.title = 'Verdad Oculta'
+UNION ALL
+SELECT 102, c.id, DATE_SUB(NOW(), INTERVAL 2 HOUR)
+FROM contents c WHERE c.title = 'Bajo Cero'
+ON DUPLICATE KEY UPDATE last_viewed_at = VALUES(last_viewed_at);
+
+-- ============================
+-- 2) Ver otra vez (completados)
+-- ============================
+-- Perfil 101: terminó Horizonte Rojo ayer, y Bits Animados hace 5 días
+INSERT INTO profile_watch_again (profile_id, content_id, completed_at)
+SELECT 101, c.id, DATE_SUB(NOW(), INTERVAL 1 DAY)
+FROM contents c WHERE c.title = 'Horizonte Rojo'
+UNION ALL
+SELECT 101, c.id, DATE_SUB(NOW(), INTERVAL 5 DAY)
+FROM contents c WHERE c.title = 'Bits Animados'
+ON DUPLICATE KEY UPDATE completed_at = VALUES(completed_at);
+
+-- Perfil 102: terminó Risas en Familia hoy, y Verdad Oculta hace 2 días
+INSERT INTO profile_watch_again (profile_id, content_id, completed_at)
+SELECT 102, c.id, NOW()
+FROM contents c WHERE c.title = 'Risas en Familia'
+UNION ALL
+SELECT 102, c.id, DATE_SUB(NOW(), INTERVAL 2 DAY)
+FROM contents c WHERE c.title = 'Verdad Oculta'
+ON DUPLICATE KEY UPDATE completed_at = VALUES(completed_at);
+
+-- ============================
+-- 3) Favoritos (toggle ON)
+-- ============================
+-- Perfil 101: favoritos = Horizonte Rojo, Sombras de la Ciudad, Código Fantasma
+INSERT INTO profile_favorites (profile_id, content_id, added_at)
+SELECT 101, c.id, DATE_SUB(NOW(), INTERVAL 30 MINUTE)
+FROM contents c WHERE c.title = 'Horizonte Rojo'
+UNION ALL
+SELECT 101, c.id, DATE_SUB(NOW(), INTERVAL 3 HOUR)
+FROM contents c WHERE c.title = 'Sombras de la Ciudad'
+UNION ALL
+SELECT 101, c.id, DATE_SUB(NOW(), INTERVAL 3 DAY)
+FROM contents c WHERE c.title = 'Código Fantasma'
+ON DUPLICATE KEY UPDATE added_at = added_at;
+
+-- Perfil 102: favoritos = Amor en Ruta, Bajo Cero
+INSERT INTO profile_favorites (profile_id, content_id, added_at)
+SELECT 102, c.id, DATE_SUB(NOW(), INTERVAL 15 MINUTE)
+FROM contents c WHERE c.title = 'Amor en Ruta'
+UNION ALL
+SELECT 102, c.id, DATE_SUB(NOW(), INTERVAL 1 DAY)
+FROM contents c WHERE c.title = 'Bajo Cero'
+ON DUPLICATE KEY UPDATE added_at = added_at;
+
+-- ============================
+-- 4) Ver luego (watch later)
+-- ============================
+-- Perfil 101: ver luego = Verdad Oculta, Retorno al 99
+INSERT INTO profile_watch_later (profile_id, content_id, added_at)
+SELECT 101, c.id, DATE_SUB(NOW(), INTERVAL 20 MINUTE)
+FROM contents c WHERE c.title = 'Verdad Oculta'
+UNION ALL
+SELECT 101, c.id, DATE_SUB(NOW(), INTERVAL 2 DAY)
+FROM contents c WHERE c.title = 'Retorno al 99'
+ON DUPLICATE KEY UPDATE added_at = added_at;
+
+-- Perfil 102: ver luego = Risa a Medianoche, Código Fantasma
+INSERT INTO profile_watch_later (profile_id, content_id, added_at)
+SELECT 102, c.id, DATE_SUB(NOW(), INTERVAL 10 MINUTE)
+FROM contents c WHERE c.title = 'Risa a Medianoche'
+UNION ALL
+SELECT 102, c.id, DATE_SUB(NOW(), INTERVAL 12 HOUR)
+FROM contents c WHERE c.title = 'Código Fantasma'
+ON DUPLICATE KEY UPDATE added_at = added_at;
+
+-- =========================================================
+-- FIN DE SEMILLAS
+-- =========================================================
+
+
 ```
 
 
@@ -898,6 +1608,25 @@ INSERT IGNORE INTO genres(name) VALUES ('Acción'),('Comedia'),('Drama');
 ## Diagrama de Arquitectura
 
 ![Diagrama de arquitectura](./Diagramas/Diagrama_Arquitectura.png)
+
+
+## MISCELANEO: Implementación de mejoras y funcionalidades recomendadas
+
+### 1. Buscar película por nombre
+
+Se propuso esta mejora para que el usuario pueda buscar películas por su nombre en un buscador, ya que esa funcionalidad no se describía como tal en el enunciado, de esta forma, el usuario podrá encontrar de una forma más rápida y fácil una película por su nombre.
+
+### 2. Listar películas por género
+
+Se propuso esta mejora para que el usuario pueda ver el listado de películas por género (comedia, drama, terror, etc), ya que en el enunciado no se especificaba como tal esa funcionalidad, sino que solo se especificaba otras formas de listar películas como vistas recientemente, populares, favoritos, pero nunca por género. De esta forma, el usuario puede ver películas según sus intereses.
+
+### 3. Guardar imágenes en un repositorio remoto
+
+Debido a la fuerte necesidad de tener siempre disponibilidad de las películas, se recomienda implementar una funcionalidad de guardar las películas en un repositorio remoto en un bucket de S2 de Amazon u otro repositorio para ahorrar ancho de banda y poder tener mayor disponibilidad de la descarga de películas. 
+
+### 4. Crear nuevo género
+
+Desde el punto de vista del administrador, este podrá crear nuevos géneros que considere conveniente.
 
 
 ## Metodología Ágil Utilizada

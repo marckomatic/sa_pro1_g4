@@ -133,6 +133,196 @@ paths:
       responses:
         '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ContentItem' }}}}}
 
+  /profiles/{profileId}/recently-viewed:
+    get:
+      summary: Listar contenidos vistos recientemente
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 20 }
+        - name: plan
+          in: query
+          required: false
+          schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200':
+          description: Lista de vistos recientemente
+    post:
+      summary: Registrar vista reciente
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content_id:
+                  type: integer
+      responses:
+        '201':
+          description: Vista registrada
+
+  /profiles/{profileId}/watch-again:
+    get:
+      summary: Listar contenidos para "Ver otra vez"
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 20 }
+        - name: plan
+          in: query
+          required: false
+          schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200':
+          description: Lista de contenidos completados
+    post:
+      summary: Registrar contenido como completado
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content_id:
+                  type: integer
+      responses:
+        '201':
+          description: Completado registrado
+
+  /profiles/{profileId}/favorites:
+    get:
+      summary: Listar favoritos de un perfil
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 20 }
+        - name: plan
+          in: query
+          required: false
+          schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200':
+          description: Lista de favoritos
+    post:
+      summary: Agregar contenido a favoritos
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content_id:
+                  type: integer
+      responses:
+        '201':
+          description: Agregado a favoritos
+
+  /profiles/{profileId}/favorites/{contentId}:
+    delete:
+      summary: Quitar de favoritos
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: contentId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204':
+          description: Eliminado de favoritos
+
+  /profiles/{profileId}/watch-later:
+    get:
+      summary: Listar "Ver luego"
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 20 }
+        - name: plan
+          in: query
+          required: false
+          schema: { type: string, enum: [FREE, PREMIUM] }
+      responses:
+        '200':
+          description: Lista de "Ver luego"
+    post:
+      summary: Agregar contenido a "Ver luego"
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content_id:
+                  type: integer
+      responses:
+        '201':
+          description: Agregado a "Ver luego"
+
+  /profiles/{profileId}/watch-later/{contentId}:
+    delete:
+      summary: Quitar de "Ver luego"
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: contentId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204':
+          description: Eliminado de "Ver luego"
+
+
+
 components:
   schemas:
     Genre:

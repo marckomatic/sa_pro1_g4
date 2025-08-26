@@ -23,6 +23,8 @@ class userController {
         }
     }
 
+
+
     // crear usuario (con perfil opcional)
     static async createUser(req, res, next) {
         try {
@@ -45,6 +47,24 @@ class userController {
             next(err);
         }
     }
+
+
+    // crear usuario (con perfil opcional)
+    static async validateUser(req, res, next) {
+        try {
+            const { email, password } = req.body;
+            const result = await UserService.validate(email, password);
+        
+            if(result && result.length > 0){
+                res.status(200).json(result[0]);
+            }else{
+                res.status(404).send({"error" : 'User not found'});
+            }
+        } catch (err) {
+            next(err);
+        }
+    }
+
 
     // eliminar usuario (y sus perfiles)
     static async deleteUser(req, res, next) {

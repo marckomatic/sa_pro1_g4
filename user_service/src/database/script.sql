@@ -16,6 +16,7 @@ CREATE TABLE users (
   birthdate DATE,
   sex ENUM('M','F','X'),
   avatar_url VARCHAR(500),
+  password VARCHAR(300),
   is_blocked BOOLEAN NOT NULL DEFAULT FALSE,
   is_verified BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
