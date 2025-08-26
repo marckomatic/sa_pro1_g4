@@ -432,8 +432,15 @@ Cierre de sesión (Logout)
 
 ## Contratos de Microservicios
 
+### Definición de API para User Services:
+
+
+### Definición de API para Auth Services:
+
+
 ### Definición de API para Content Services:
 
+1. Swager: http://localhost:3002/docs/
 
 ```bash
 openapi: 3.0.3
