@@ -15,25 +15,15 @@ const movies = [
 function Home() {
   return (
     <div style={{ backgroundColor: '#121212', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      {/* Navbar */}
       <NavegadorPrincipal />
 
-      {/* Contenido principal */}
       <div style={{ flex: 1, padding: '1rem' }}>
-        {/* Carrusel de “Vistos recientemente” */}
         <MovieCarousel title="Vistos recientemente" movies={movies} />
-
-        {/* Carrusel de “Más populares” */}
         <MovieCarousel title="Más populares" movies={movies} />
-
-        {/* Carrusel de “Recientemente agregados” */}
         <MovieCarousel title="Recientemente agregados" movies={movies} />
-
-        {/* Carrusel de “Top 15” */}
         <MovieCarousel title="Top 15" movies={movies} />
       </div>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

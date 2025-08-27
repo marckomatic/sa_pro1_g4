@@ -19,7 +19,7 @@ app.use('/', profileLists);
 
 mountSwagger(app); // => /docs
 
-const port = Number(process.env.PORT || 3002);
+const port = Number(process.env.PORT || 4003);
 app.listen(port, () => console.log(`Content Service running on :${port}`));
 
 
