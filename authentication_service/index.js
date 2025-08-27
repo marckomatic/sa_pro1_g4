@@ -2,6 +2,7 @@
 
 // 1. Importaciones
 import express from 'express';
+import cors from 'cors';
 import dotenv from 'dotenv';
 import authRoutes from './src/routes/auth.routes.js'; // 👈 1. Importa las rutas
 import errorHandler from './src/utils/errorHandler.js'; // 👈 1. Importa el handler
@@ -14,6 +15,10 @@ const PORT = process.env.PORT || 4001;
 
 // 3. Middlewares
 app.use(express.json()); // Para poder entender los JSON que lleguen en el body
+app.use(cors({
+  origin: 'http://localhost:3000',
+  credentials: true
+}))
 app.use('/api/auth', authRoutes);
 
 // 4. Rutas (por ahora, una de prueba)

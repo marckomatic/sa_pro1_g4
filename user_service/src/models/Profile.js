@@ -34,3 +34,19 @@ exports.deleteProfile = async (id) => {
     await pool.query("delete from profiles where id = ?", [id])
     return { id }
 }
+
+// actualizar perfil
+exports.updateProfile = async (id, name) => {
+    const [result] = await pool.query(
+        "update profiles set name = ? where id = ?",
+        [name, id]
+    )
+
+    if (result.affectedRows === 0) {
+        throw new Error("Perfil no encontrado")
+    }
+
+    // devolver el perfil actualizado
+    const [rows] = await pool.query("select * from profiles where id = ?", [id])
+    return rows[0]
+}
