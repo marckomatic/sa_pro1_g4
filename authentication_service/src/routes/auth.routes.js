@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { register, login } from '../controllers/auth.controller.js';
+import { register, login, refresh } from '../controllers/auth.controller.js';
 
 const router = Router();
 
@@ -8,5 +8,7 @@ router.post('/register', register);
 
 // Ruta para iniciar sesión
 router.post('/login', login);
+
+router.post('/refresh', refresh);
 
 export default router;
