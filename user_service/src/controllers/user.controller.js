@@ -1,7 +1,7 @@
 const UserService = require('../services/user.service')
 const ProfileService = require('../services/profile.service')
 
-class userController {
+class UserController {
     // listar todos los usuarios (sin perfiles o con perfiles opcionalmente)
     static async getAllUsers(req, res, next) {
         try {
@@ -100,6 +100,18 @@ class userController {
         }
     }
 
+    // actualizar perfil
+    static async updateProfile(req, res, next) {
+        try {
+            const profileId = req.params.id;
+            const { name } = req.body;
+            const updated = await ProfileService.updateProfile(profileId, name);
+            res.json(updated);
+        } catch (err) {
+            next(err);
+        }
+    }
+
     // eliminar perfil
     static async deleteProfile(req, res, next) {
         try {
@@ -112,4 +124,4 @@ class userController {
     }
 }
 
-module.exports = userController;
+module.exports = UserController;

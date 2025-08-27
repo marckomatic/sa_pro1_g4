@@ -5,6 +5,7 @@ export const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(() => JSON.parse(localStorage.getItem("user")) || null);
     const [accessToken, setAccessToken] = useState(() => localStorage.getItem("accessToken") || null);
+    const [profileId, setProfileId] = useState(null);
 
     const login = (userData, token) => {
         setUser(userData);
@@ -21,7 +22,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ user, accessToken, login, logout }}>
+        <AuthContext.Provider value={{ user, accessToken, profileId, setProfileId, login, logout }}>
             {children}
         </AuthContext.Provider>
     )

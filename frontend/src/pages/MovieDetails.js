@@ -1,36 +1,40 @@
-import React from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useEffect, useState, useContext } from 'react';
+import { data, useParams } from 'react-router-dom';
 import NavegadorPrincipal from '../components/Navbar';
 import Footer from '../components/Footer';
 import { Container, Row, Col, Badge, Button } from 'react-bootstrap';
-
-// Mock data de ejemplo
-const movies = [
-  {
-    id: 1,
-    title: "Película 1",
-    image: "/images/movie1.jpg",
-    synopsis: "Sinopsis completa de la película 1",
-    studio: "Estudio A",
-    duration: "120 min",
-    rating: "PG-13",
-    categories: ["Acción", "Aventura"]
-  },
-  {
-    id: 2,
-    title: "Película 2",
-    image: "/images/movie2.jpg",
-    synopsis: "Sinopsis completa de la película 2",
-    studio: "Estudio B",
-    duration: "95 min",
-    rating: "PG",
-    categories: ["Comedia"]
-  },
-];
+import { AuthContext } from '../context/AuthContext';
 
 function MovieDetails() {
   const { id } = useParams();
-  const movie = movies.find(m => m.id === parseInt(id));
+  const { user } = useContext(AuthContext);
+  const [movie, setMovie] = useState(null);
+  const [loading, setLoading] = useState(null);
+
+  useEffect(() => {
+    fetch(`http://localhost:4003/contents/${id}`)
+      .then(res => res.json())
+      .then(data => {
+        setMovie(data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setLoading(false);
+      });
+  }, [id])
+
+  if (loading) {
+    return (
+      <div style={{ backgroundColor: '#121212', color: 'white', minHeight: '100vh' }}>
+        <NavegadorPrincipal />
+        <Container className="text-center" style={{ padding: '2rem' }}>
+          <h2>Cargando...</h2>
+        </Container>
+        <Footer />
+      </div>
+    );
+  }
 
   if (!movie) {
     return (
@@ -50,30 +54,50 @@ function MovieDetails() {
       <NavegadorPrincipal />
       <Container style={{ flex: 1, padding: '2rem' }}>
         <Row>
-          {/* Imagen de la película */}
           <Col md={4}>
-            <img src={movie.image} alt={movie.title} style={{ width: '100%', borderRadius: '10px' }} />
+            <img src={movie.media?.find(m => m.type === 'poster')?.url} alt={movie.title} style={{ width: '100%', borderRadius: '10px' }} />
           </Col>
-
-          {/* Información de la película */}
           <Col md={8}>
             <h2>{movie.title}</h2>
             <p>{movie.synopsis}</p>
-            <p><strong>Estudio:</strong> {movie.studio}</p>
-            <p><strong>Duración:</strong> {movie.duration}</p>
-            <p><strong>Clasificación:</strong> {movie.rating}</p>
+            <p><strong>Duración:</strong> {movie.duration_minutes} min</p>
+            <p><strong>Clasificación:</strong> {movie.classification}</p>
             <p>
               <strong>Categorías:</strong>{" "}
-              {movie.categories.map((cat, idx) => (
+              {movie.genres?.map((cat, idx) => (
                 <Badge key={idx} bg="secondary" style={{ marginRight: '0.5rem' }}>
-                  {cat}
+                  {cat.name}
                 </Badge>
               ))}
             </p>
-
             <div style={{ marginTop: '1rem' }}>
-              <Button variant="primary" style={{ marginRight: '1rem' }}>Agregar a Favoritos</Button>
-              <Button variant="outline-light">Ver luego</Button>
+              <Button variant="primary" style={{ marginRight: '1rem' }}
+                onClick={() => {
+                  // POST a /profiles/{profileId}/favorites
+                  if (!user) return;
+                  fetch(`http://localhost:3002/profiles/${user.profileId}/favorites`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content_id: movie.id })
+                  });
+                }}
+              >
+                Agregar a Favoritos
+              </Button>
+
+              <Button variant="outline-light"
+                onClick={() => {
+                  // POST a /profiles/{profileId}/watch-later
+                  if (!user) return;
+                  fetch(`http://localhost:3002/profiles/${user.profileId}/watch-later`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content_id: movie.id })
+                  });
+                }}
+              >
+                Ver luego
+              </Button>
             </div>
           </Col>
         </Row>

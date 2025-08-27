@@ -15,6 +15,11 @@ class ProfileService {
     static async deleteProfile(id) {
         return await Profile.deleteProfile(id)
     }
+
+    // actualizar perfil
+    static async updateProfile(id, name) {
+        return await Profile.updateProfile(id, name)
+    }
 }
 
 module.exports = ProfileService;

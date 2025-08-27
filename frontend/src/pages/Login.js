@@ -7,6 +7,7 @@ import { AuthContext } from '../context/AuthContext';
 
 function Login() {
   const { login } = useContext(AuthContext);
+  const { setProfileId } = useContext(AuthContext);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -40,10 +41,35 @@ function Login() {
           id: data.user.id,
           email: data.user.email,
           first_name: data.user.name,
-          last_name: data.user.lastname
+          last_name: data.user.lastname,
+          avatar_url: data.user.avatar_url
         }, 
         data.accessToken
       )
+
+      const profileRes = await fetch(`http://localhost:4002/api/users/${data.user.id}/profiles`, {
+        headers: {
+          'Authorization': `Bearer ${data.accessToken}`
+        }
+      })
+
+      const profiles = await profileRes.json();
+
+      if (profiles.length === 0) {
+        const res = await fetch(`http://localhost:4002/api/users/${data.user.id}/profiles`, {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${data.accessToken}`
+          },
+          body: JSON.stringify({ name: "Mi perfil" })
+        });
+        const profileData = await res.json();
+        setProfileId(profileData.id);
+      } else {
+        // tomar primer perfil por defecto
+        setProfileId(profiles[0].id);
+      }
 
       navigate('/')
 
