@@ -1,39 +1,53 @@
-import React from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import { AuthContext } from '../context/AuthContext';
 import NavegadorPrincipal from '../components/Navbar';
 import Footer from '../components/Footer';
 import MovieCarousel from '../components/Carousel';
 
-// Mock data de ejemplo
-const movies = [
-  { id: 1, title: "Película 1", image: "/images/movie1.jpg", synopsis: "Sinopsis breve de película 1" },
-  { id: 2, title: "Película 2", image: "/images/movie2.jpg", synopsis: "Sinopsis breve de película 2" },
-  { id: 3, title: "Película 3", image: "/images/movie3.jpg", synopsis: "Sinopsis breve de película 3" },
-  { id: 4, title: "Película 4", image: "/images/movie4.jpg", synopsis: "Sinopsis breve de película 4" },
-  { id: 5, title: "Película 5", image: "/images/movie5.jpg", synopsis: "Sinopsis breve de película 5" },
-];
-
 function Home() {
+  const { profileId, accessToken } = useContext(AuthContext);
+
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
+  const [popular, setPopular] = useState([]);
+  const [recentlyAdded, setRecentlyAdded] = useState([]);
+  const [top15, setTop15] = useState([]);
+
+  // funcion para traer datos desde el content service
+  const fetchData = async (url, setter) => {
+    try {
+      const res = await fetch(url, {
+        headers: {
+          'Authorization': `Bearer ${accessToken}`
+        }
+      });
+      const data = await res.json()
+      setter(data)
+      console.log(data)
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  };
+
+  useEffect(() => {
+    if(!profileId) return;
+
+    fetchData(`http://localhost:4003/profiles/${profileId}/recently-viewed?limit=10`, setRecentlyViewed);
+    fetchData(`http://localhost:4003/catalog/popular?plan=FREE`, setPopular);
+    fetchData(`http://localhost:4003/catalog/recent?plan=FREE`, setRecentlyAdded);
+    fetchData(`http://localhost:4003/catalog/top15?plan=FREE`, setTop15)
+  }, [profileId, accessToken])
+
   return (
     <div style={{ backgroundColor: '#121212', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      {/* Navbar */}
       <NavegadorPrincipal />
 
-      {/* Contenido principal */}
       <div style={{ flex: 1, padding: '1rem' }}>
-        {/* Carrusel de “Vistos recientemente” */}
-        <MovieCarousel title="Vistos recientemente" movies={movies} />
-
-        {/* Carrusel de “Más populares” */}
-        <MovieCarousel title="Más populares" movies={movies} />
-
-        {/* Carrusel de “Recientemente agregados” */}
-        <MovieCarousel title="Recientemente agregados" movies={movies} />
-
-        {/* Carrusel de “Top 15” */}
-        <MovieCarousel title="Top 15" movies={movies} />
+        {recentlyViewed.length > 0 && <MovieCarousel title="Vistos recientemente" movies={recentlyViewed} />}
+        {popular.length > 0 && <MovieCarousel title="Más populares" movies={popular} />}
+        {recentlyAdded.length > 0 && <MovieCarousel title="Recientemente agregados" movies={recentlyAdded} />}
+        {top15.length > 0 && <MovieCarousel title="Top 15" movies={top15} />}
       </div>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

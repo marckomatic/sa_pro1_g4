@@ -6,31 +6,70 @@ import { useNavigate } from 'react-router-dom';
 
 function Register() {
   const [formData, setFormData] = useState({
-    name: '',
-    surname: '',
+    first_name: '',
+    last_name: '',
     email: '',
-    username: '',
+    phone: '',
+    department: '',
+    city: '',
+    address: '',
+    birthdate: '',
+    sex: '',
     password: '',
   });
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Validación simple
-    const { name, surname, email, username, password } = formData;
-    if (!name || !surname || !email || !username || !password) {
-      setError('Por favor completa todos los campos.');
+    const { first_name, last_name, email, phone, department, city, address, birthdate, sex, password } = formData;
+
+    // validacion de campos vacios
+    if (!first_name || !last_name || !email || !phone || !department || !city || !address || !birthdate || !sex || !password) {
+      setError("Por favor completa todos los campos");
+      setSuccess("")
       return;
     }
-    setError('');
-    // Aquí iría la lógica para conectarse con el backend
-    console.log('Registro con:', formData);
-    navigate('/login'); // Redirige al login tras registro exitoso
+
+    // validacion de longitud de contraseña
+    if(password.length < 12) {
+      setError("La contraseña debe tener al menos 12 caracteres");
+      setSuccess("");
+      return;
+    }
+
+    try {
+      const response = await fetch('http://localhost:4001/api/auth/register', {
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...formData,
+          avatar_url: 'https://randomuser.me/api/portraits/lego/2.jpg',
+        }),
+      });
+
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.message || 'Error al registrar usuario');
+      }
+
+      setSuccess('Usuario registrado exitosamente');
+      console.log(response);
+      setError('');
+
+      setTimeout(() => {
+        navigate('/login');
+      }, 1500);
+
+    } catch (error) {
+      setError(error.message);
+      setSuccess('');
+    }
   };
 
   return (
@@ -41,58 +80,39 @@ function Register() {
           <Col>
             <h2 style={{ color: 'white', textAlign: 'center', marginBottom: '1rem' }}>Registrarse</h2>
             {error && <Alert variant="danger">{error}</Alert>}
+            {success && <Alert variant="success">{success}</Alert>}
+
             <Form onSubmit={handleSubmit} style={{ color: 'white' }}>
-              <Form.Group className="mb-3" controlId="formName">
-                <Form.Label>Nombre</Form.Label>
-                <Form.Control 
-                  type="text" 
-                  placeholder="Ingresa tu nombre" 
-                  name="name"
-                  value={formData.name} 
-                  onChange={handleChange}
-                />
-              </Form.Group>
-
-              <Form.Group className="mb-3" controlId="formSurname">
-                <Form.Label>Apellido</Form.Label>
-                <Form.Control 
-                  type="text" 
-                  placeholder="Ingresa tu apellido" 
-                  name="surname"
-                  value={formData.surname} 
-                  onChange={handleChange}
-                />
-              </Form.Group>
-
-              <Form.Group className="mb-3" controlId="formEmail">
-                <Form.Label>Correo electrónico</Form.Label>
-                <Form.Control 
-                  type="email" 
-                  placeholder="Ingresa tu correo" 
-                  name="email"
-                  value={formData.email} 
-                  onChange={handleChange}
-                />
-              </Form.Group>
-
-              <Form.Group className="mb-3" controlId="formUsername">
-                <Form.Label>Usuario</Form.Label>
-                <Form.Control 
-                  type="text" 
-                  placeholder="Nombre de usuario" 
-                  name="username"
-                  value={formData.username} 
-                  onChange={handleChange}
-                />
-              </Form.Group>
+              {[
+                { label: 'Nombre', name: 'first_name' },
+                { label: 'Apellido', name: 'last_name' },
+                { label: 'Correo electrónico', name: 'email', type: 'email' },
+                { label: 'Teléfono', name: 'phone' },
+                { label: 'Departamento', name: 'department' },
+                { label: 'Ciudad', name: 'city' },
+                { label: 'Dirección', name: 'address' },
+                { label: 'Fecha de nacimiento', name: 'birthdate', type: 'date' },
+                { label: 'Sexo', name: 'sex' },
+              ].map(({ label, name, type = 'text' }) => (
+                <Form.Group className="mb-3" key={name} controlId={`form${name}`}>
+                  <Form.Label>{label}</Form.Label>
+                  <Form.Control
+                    type={type}
+                    placeholder={label}
+                    name={name}
+                    value={formData[name]}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+              ))}
 
               <Form.Group className="mb-3" controlId="formPassword">
                 <Form.Label>Contraseña</Form.Label>
-                <Form.Control 
-                  type="password" 
-                  placeholder="Contraseña" 
+                <Form.Control
+                  type="password"
+                  placeholder="Contraseña (mínimo 12 caracteres)"
                   name="password"
-                  value={formData.password} 
+                  value={formData.password}
                   onChange={handleChange}
                 />
               </Form.Group>

@@ -52,10 +52,16 @@ export const login = async (req, res, next) => {
             res.json({
             message: 'Success in login',
             accessToken: tokens.accessToken,
-            refreshToken: tokens.refreshToken
+            refreshToken: tokens.refreshToken,
+            user: {
+              id: user.id, 
+              email: user.email, 
+              name: user.first_name, 
+              lastname: user.last_name             
+            }
         });
 
-    res.json({ id: user.id, email: user.email, name: user.first_name, lastname: user.last_name });
+    // res.json({ id: user.id, email: user.email, name: user.first_name, lastname: user.last_name });
   } catch (error) {
     next(error);
 

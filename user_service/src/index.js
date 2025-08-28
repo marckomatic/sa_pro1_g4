@@ -1,10 +1,17 @@
 const express = require('express')
 const dotenv = require('dotenv')
+const cors = require('cors')
 const errorHandler = require('./utils/errorHandler')
 
 dotenv.config()
 
 const app = express()
+
+app.use(cors({
+    origin: 'http://localhost:3000',
+    credentials: true
+}))
+
 app.use(express.json())
 
 const userRoutes = require('./routes/user.routes')

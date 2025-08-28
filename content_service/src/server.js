@@ -9,7 +9,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: 'http://localhost:3000',
+    credentials: true
+}));
 app.use(express.json());
 
 app.use('/genres', genres);
@@ -19,7 +22,7 @@ app.use('/', profileLists);
 
 mountSwagger(app); // => /docs
 
-const port = Number(process.env.PORT || 3002);
+const port = Number(process.env.PORT || 4003);
 app.listen(port, () => console.log(`Content Service running on :${port}`));
 
 

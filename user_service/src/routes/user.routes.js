@@ -1,6 +1,6 @@
 const express = require('express')
 const router = express.Router()
-const UserController = require('../controllers/user.controller')
+const UserController = require('../controllers/user.controller');
 
 // --------------------- USUARIOS ---------------------
 // listar todos los usuarios
@@ -26,6 +26,9 @@ router.get('/users/:userId/profiles', UserController.getProfiles);
 
 // crear un perfil para un usuario
 router.post('/users/:userId/profiles', UserController.createProfile);
+
+// actualizar perfil para un usuario
+router.put('/profiles/:id', UserController.updateProfile);
 
 // eliminar un perfil
 router.delete('/profiles/:id', UserController.deleteProfile);
