@@ -1688,12 +1688,56 @@ Desde el punto de vista del administrador, este podrá crear nuevos géneros que
 
 ## Metodología Ágil Utilizada
 
+En este proyecto se adoptó la metodología ágil Kanban como marco de trabajo.
+
 ### Explicación de la Metodología Ágil Aplicada (Scrum, Kanban, etc.)
+
+Kanban permite un flujo de trabajo continuo, flexible y altamente visual, adecuado para la gestión de tareas en equipos pequeños y distribuidos. A diferencia de otros enfoques más estructurados como Scrum, Kanban se centra en la visualización del flujo de trabajo, la limitación del trabajo en progreso (WIP) y la entrega continua de valor.
+
+![Tablero Kanban](./Pruebas/Tablero Kanban 1.jpg)
+
 
 ### Planificación (Backlog)
 
+La planificación se realizó a través de un backlog priorizado, en el cual se registraron todas las historias de usuario, tareas técnicas y requisitos no funcionales. Este backlog sirvió como fuente de entrada al tablero Kanban, garantizando que las actividades más importantes y de mayor valor fueran atendidas primero.
+
+![Backlog 1](./Pruebas/Captura pantalla backlog 1.jpg)
+
+![Backlog 2](./Pruebas/Caputra de pantalla backlog 2.jpg)
+
+
 ### División de Tareas (Sprints)
 
+Las tareas se organizaron en un tablero Kanban con columnas que representaban el estado del trabajo:
+
+Por hacer (To Do)
+
+![Backlog 1](./Pruebas/Captura pantalla backlog 1.jpg)
+
+![Backlog 2](./Pruebas/Caputra de pantalla backlog 2.jpg)
+
+En progreso (In Progress)
+
+![In progress](./Pruebas/in_progress1.png)
+
+Finalizado (Done)
+
+![Done](./Pruebas/Done.png)
+
+![Done Board](./Pruebas/Done2.png)
+
+
+Cada tarea fluía de manera progresiva a lo largo de estas etapas, lo que permitió al equipo mantener una visión clara del avance y detectar rápidamente bloqueos o cuellos de botella. A diferencia de Scrum, no se definieron sprints rígidos, sino que el trabajo avanzaba de manera continua con base en la capacidad del equipo.
+
+
 ### Notas de Retroalimentación de Fin de Sprint
+
+Aunque Kanban no contempla reuniones formales al final de un ciclo como los sprints de Scrum, el equipo llevó a cabo revisiones periódicas para evaluar:
+
+- El avance en el flujo de trabajo.
+- La calidad del software entregado.
+- Los bloqueos encontrados y sus soluciones.
+- Priorización de tareas.
+- Estas sesiones de retroalimentación fomentaron la mejora continua y la adaptabilidad del equipo.
 
 ### Pruebas
