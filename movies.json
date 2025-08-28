@@ -1,0 +1,173 @@
+[
+  {
+    "title": "Avengers: Endgame",
+    "synopsis": "Los Vengadores se enfrentan a Thanos en una épica batalla final.",
+    "released_at": "2019-04-26",
+    "classification": "PG-13",
+    "language": "Español",
+    "duration_minutes": 181,
+    "is_recommended": true,
+    "genres": [1, 6],
+    "plans": ["FREE", "PREMIUM"],
+    "availability": [
+      { "start_at": "2025-08-01T00:00:00", "end_at": "2025-12-31T23:59:59" }
+    ],
+    "media": [
+      { "type": "poster", "url": "https://link-a-poster1.jpg", "sort_order": 0 },
+      { "type": "backdrop", "url": "https://link-a-backdrop1.jpg" }
+    ]
+  },
+  {
+    "title": "Inception",
+    "synopsis": "Un ladrón que roba secretos a través de los sueños recibe un último trabajo.",
+    "released_at": "2010-07-16",
+    "classification": "PG-13",
+    "language": "Español",
+    "duration_minutes": 148,
+    "is_recommended": true,
+    "genres": [1, 6, 3],
+    "plans": ["PREMIUM"],
+    "availability": [
+      { "start_at": "2025-08-01T00:00:00", "end_at": "2025-12-31T23:59:59" }
+    ],
+    "media": [
+      { "type": "poster", "url": "https://link-a-poster2.jpg", "sort_order": 0 }
+    ]
+  },
+  {
+    "title": "Toy Story 4",
+    "synopsis": "Woody y Buzz se embarcan en una nueva aventura con nuevos amigos.",
+    "released_at": "2019-06-21",
+    "classification": "G",
+    "language": "Español",
+    "duration_minutes": 100,
+    "is_recommended": false,
+    "genres": [7, 2],
+    "plans": ["FREE", "PREMIUM"],
+    "availability": [
+      { "start_at": "2025-08-01T00:00:00", "end_at": "2025-12-31T23:59:59" }
+    ],
+    "media": [
+      { "type": "poster", "url": "https://link-a-poster3.jpg", "sort_order": 0 }
+    ]
+  },
+  {
+    "title": "Joker",
+    "synopsis": "Arthur Fleck, un hombre ignorado por la sociedad, se transforma en el Joker.",
+    "released_at": "2019-10-04",
+    "classification": "R",
+    "language": "Español",
+    "duration_minutes": 122,
+    "is_recommended": true,
+    "genres": [3, 4],
+    "plans": ["PREMIUM"],
+    "availability": [
+      { "start_at": "2025-08-01T00:00:00", "end_at": "2025-12-31T23:59:59" }
+    ],
+    "media": [
+      { "type": "poster", "url": "https://link-a-poster4.jpg", "sort_order": 0 }
+    ]
+  },
+  {
+    "title": "La La Land",
+    "synopsis": "Un músico y una actriz luchan por su amor mientras persiguen sus sueños en Los Ángeles.",
+    "released_at": "2016-12-25",
+    "classification": "PG-13",
+    "language": "Español",
+    "duration_minutes": 128,
+    "is_recommended": false,
+    "genres": [2, 3],
+    "plans": ["FREE"],
+    "availability": [
+      { "start_at": "2025-08-01T00:00:00", "end_at": "2025-12-31T23:59:59" }
+    ],
+    "media": [
+      { "type": "poster", "url": "https://link-a-poster5.jpg", "sort_order": 0 }
+    ]
+  },
+  {
+    "title": "Interstellar",
+    "synopsis": "Un grupo de exploradores viaja a través de un agujero de gusano en busca de un nuevo hogar para la humanidad.",
+    "released_at": "2014-11-07",
+    "classification": "PG-13",
+    "language": "Español",
+    "duration_minutes": 169,
+    "is_recommended": true,
+    "genres": [1, 6, 3],
+    "plans": ["PREMIUM"],
+    "availability": [
+      { "start_at": "2025-08-01T00:00:00", "end_at": "2025-12-31T23:59:59" }
+    ],
+    "media": [
+      { "type": "poster", "url": "https://link-a-poster6.jpg", "sort_order": 0 }
+    ]
+  },
+  {
+    "title": "The Conjuring",
+    "synopsis": "Investigadores paranormales ayudan a una familia aterrorizada por una presencia oscura.",
+    "released_at": "2013-07-19",
+    "classification": "R",
+    "language": "Español",
+    "duration_minutes": 112,
+    "is_recommended": false,
+    "genres": [5, 4],
+    "plans": ["FREE", "PREMIUM"],
+    "availability": [
+      { "start_at": "2025-08-01T00:00:00", "end_at": "2025-12-31T23:59:59" }
+    ],
+    "media": [
+      { "type": "poster", "url": "https://link-a-poster7.jpg", "sort_order": 0 }
+    ]
+  },
+  {
+    "title": "Parasite",
+    "synopsis": "La lucha de clases se intensifica cuando una familia pobre se infiltra en la vida de los ricos.",
+    "released_at": "2019-05-30",
+    "classification": "R",
+    "language": "Español",
+    "duration_minutes": 132,
+    "is_recommended": true,
+    "genres": [3, 4],
+    "plans": ["PREMIUM"],
+    "availability": [
+      { "start_at": "2025-08-01T00:00:00", "end_at": "2025-12-31T23:59:59" }
+    ],
+    "media": [
+      { "type": "poster", "url": "https://link-a-poster8.jpg", "sort_order": 0 }
+    ]
+  },
+  {
+    "title": "Frozen II",
+    "synopsis": "Anna y Elsa buscan el origen de los poderes de Elsa y salvan su reino.",
+    "released_at": "2019-11-22",
+    "classification": "G",
+    "language": "Español",
+    "duration_minutes": 103,
+    "is_recommended": false,
+    "genres": [7, 2],
+    "plans": ["FREE", "PREMIUM"],
+    "availability": [
+      { "start_at": "2025-08-01T00:00:00", "end_at": "2025-12-31T23:59:59" }
+    ],
+    "media": [
+      { "type": "poster", "url": "https://link-a-poster9.jpg", "sort_order": 0 }
+    ]
+  },
+  {
+    "title": "The Dark Knight",
+    "synopsis": "Batman enfrenta a Joker en la ciudad de Gotham en una lucha épica por la justicia.",
+    "released_at": "2008-07-18",
+    "classification": "PG-13",
+    "language": "Español",
+    "duration_minutes": 152,
+    "is_recommended": true,
+    "genres": [1, 4, 3],
+    "plans": ["PREMIUM"],
+    "availability": [
+      { "start_at": "2025-08-01T00:00:00", "end_at": "2025-12-31T23:59:59" }
+    ],
+    "media": [
+      { "type": "poster", "url": "https://link-a-poster10.jpg", "sort_order": 0 }
+    ]
+  }
+]

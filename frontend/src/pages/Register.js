@@ -74,7 +74,6 @@ function Register() {
 
   return (
     <div style={{ backgroundColor: '#121212', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <NavegadorPrincipal />
       <Container style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
         <Row>
           <Col>

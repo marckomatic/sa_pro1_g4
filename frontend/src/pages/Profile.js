@@ -4,34 +4,29 @@ import Footer from '../components/Footer';
 import ProfileCard from '../components/ProfileCard';
 import { Container, Row, Col, Form, Button, Alert } from 'react-bootstrap';
 import { AuthContext } from '../context/AuthContext';
-import profile1 from '../assets/usuario.png';
-import profile2 from '../assets/perfil.png';
-import profile3 from '../assets/netflix.png';
-import profile4 from '../assets/dead-pool.png';
-import profile5 from '../assets/hombre.png';
-
-const avatarList = [profile1, profile2, profile3, profile4, profile5];
 
 function Profile() {
   const { user, profileId, setProfileId } = useContext(AuthContext);
   const [profiles, setProfiles] = useState([]);
   const [selectedProfile, setSelectedProfile] = useState(null);
   const [error, setError] = useState('');
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', address: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', address: '', image: '' });
   const [newProfileName, setNewProfileName] = useState('');
 
   useEffect(() => {
     const fetchProfiles = async () => {
+      if(!user) return;
       try {
         const res = await fetch(`http://localhost:4002/api/users/${user.id}/profiles`);
         if (!res.ok) throw new Error('Error al obtener perfiles');
         const data = await res.json();
         setProfiles(data);
+        if (!profileId && data.length > 0) setProfileId(data[0].id);
       } catch (error) {
         setError(error.message);
       }
     };
-    if (user) fetchProfiles();
+    fetchProfiles();
   }, [user]);
 
   const handleProfileSelect = (profile) => {
@@ -39,8 +34,9 @@ function Profile() {
     setFormData({
       name: profile.name,
       email: user.email,
-      phone: user.phone || '',
-      address: user.address || '',
+      phone: profile.phone || '',
+      address: profile.address || '',
+      image: profile.image || ''
     });
     setError('');
   };
@@ -60,12 +56,19 @@ function Profile() {
       const res = await fetch(`http://localhost:4002/api/profiles/${selectedProfile.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: formData.name }),
+        body: JSON.stringify({ 
+          name: formData.name,
+          phone: formData.phone,
+          address: formData.address,   
+        }),
       });
       if (!res.ok) throw new Error('Error al actualizar perfil');
       const updated = await res.json();
 
-      setProfiles(profiles.map((p) => (p.id === updated.id ? { ...p, name: updated.name } : p)));
+      setProfiles(
+        profiles.map((p) => (p.id === updated.id ? { ...p, ...updated } : p))
+      );
+      setSelectedProfile(updated);
       alert('Perfil actualizado correctamente');
     } catch (error) {
       setError(error.message);
@@ -79,7 +82,9 @@ function Profile() {
         method: 'DELETE',
       });
       if (!res.ok) throw new Error('Error al eliminar perfil');
-      setProfiles(profiles.filter((p) => p.id !== selectedProfile.id));
+      setProfiles(
+        profiles.filter((p) => p.id !== selectedProfile.id)
+      );
       setSelectedProfile(null);
     } catch (error) {
       setError(error.message);
@@ -97,23 +102,23 @@ function Profile() {
     }
     setError('');
 
-    const randomAvatar = avatarList[Math.floor(Math.random() * avatarList.length)];
+    const defaultAvatar = 'https://randomuser.me/api/portraits/lego/2.jpg';
 
     try {
       const res = await fetch(`http://localhost:4002/api/users/${user.id}/profiles`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: newProfileName, image: randomAvatar }),
+        body: JSON.stringify({ 
+          name: newProfileName, 
+          image: defaultAvatar
+        }),
       });
       if (!res.ok) throw new Error('Error al crear perfil');
       const created = await res.json();
 
-      // Agregar perfil con la imagen correcta
-      const newProfile = { id: created.id, name: created.name, image: randomAvatar };
-
-      setProfiles([...profiles, newProfile]);
-      setProfileId(newProfile.id);
-      setSelectedProfile(newProfile);
+      setProfiles([...profiles, created]);
+      setProfileId(created.id);
+      setSelectedProfile(created);
       setNewProfileName('');
       setError('');
     } catch (error) {
@@ -151,9 +156,7 @@ function Profile() {
                 onChange={(e) => setNewProfileName(e.target.value)}
               />
             </Form.Group>
-            <Button variant="success" onClick={handleCreateProfile}>
-              Agregar Perfil
-            </Button>
+            <Button variant="success" onClick={handleCreateProfile}>Agregar Perfil</Button>
           </Form>
         )}
 
@@ -161,30 +164,24 @@ function Profile() {
         {selectedProfile && (
           <div>
             <h3>Editar Perfil: {selectedProfile.name}</h3>
+            {formData.image && (
+              <img src={formData.image} alt="perfil" style={{ width: 80, borderRadius: '50%', marginBottom: 10 }} />
+            )}
             <Form>
               <Form.Group className="mb-3">
                 <Form.Label>Nombre</Form.Label>
                 <Form.Control type="text" name="name" value={formData.name} onChange={handleChange} />
               </Form.Group>
               <Form.Group className="mb-3">
-                <Form.Label>Correo electrónico</Form.Label>
-                <Form.Control type="email" name="email" value={formData.email} disabled />
-              </Form.Group>
-              <Form.Group className="mb-3">
                 <Form.Label>Teléfono</Form.Label>
-                <Form.Control type="text" name="phone" value={formData.phone} disabled />
+                <Form.Control type="text" name="phone" value={formData.phone} onChange={handleChange} />
               </Form.Group>
               <Form.Group className="mb-3">
                 <Form.Label>Dirección</Form.Label>
-                <Form.Control type="text" name="address" value={formData.address} disabled />
+                <Form.Control type="text" name="address" value={formData.address} onChange={handleChange} />
               </Form.Group>
-
-              <Button variant="primary" onClick={handleSave} style={{ marginRight: '1rem' }}>
-                Guardar cambios
-              </Button>
-              <Button variant="danger" onClick={handleDelete}>
-                Eliminar Perfil
-              </Button>
+              <Button variant="primary" onClick={handleSave} style={{ marginRight: '1rem' }}>Guardar cambios</Button>
+              <Button variant="danger" onClick={handleDelete}>Eliminar Perfil</Button>
             </Form>
           </div>
         )}
