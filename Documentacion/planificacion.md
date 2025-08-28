@@ -1694,7 +1694,7 @@ En este proyecto se adoptó la metodología ágil Kanban como marco de trabajo.
 
 Kanban permite un flujo de trabajo continuo, flexible y altamente visual, adecuado para la gestión de tareas en equipos pequeños y distribuidos. A diferencia de otros enfoques más estructurados como Scrum, Kanban se centra en la visualización del flujo de trabajo, la limitación del trabajo en progreso (WIP) y la entrega continua de valor.
 
-![Tablero Kanban](./Pruebas/Tablero Kanban 1.jpg)
+![Tablero Kanban](./Pruebas/Tablero_Kanban_1.jpg)
 
 
 ### Planificación (Backlog)
