@@ -1,5 +1,4 @@
 import React, { useContext, useState } from 'react';
-import NavegadorPrincipal from '../components/Navbar';
 import Footer from '../components/Footer';
 import { Form, Button, Container, Row, Col, Alert } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
@@ -16,7 +15,7 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!email || !password) {
       setError("Por favor completa todos los campos");
       setSuccess("");
@@ -30,29 +29,33 @@ function Login() {
         body: JSON.stringify({ email, password }),
       });
 
-      if(!response.ok) {
+      if (!response.ok) {
         const errData = await response.json();
-        throw new Error(errData.message || 'Error al iniciar sesion');
+        throw new Error(errData.message || 'Error al iniciar sesión');
       }
 
       const data = await response.json();
+
+      // Guardar en contexto
       login(
         {
           id: data.user.id,
           email: data.user.email,
-          first_name: data.user.name,
-          last_name: data.user.lastname,
+          first_name: data.user.first_name,
+          last_name: data.user.last_name,
           avatar_url: data.user.avatar_url
-        }, 
+        },
         data.accessToken
-      )
+      );
 
+      // Guardar en localStorage
+      localStorage.setItem("token", data.accessToken);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      // Traer perfiles
       const profileRes = await fetch(`http://localhost:4002/api/users/${data.user.id}/profiles`, {
-        headers: {
-          'Authorization': `Bearer ${data.accessToken}`
-        }
-      })
-
+        headers: { 'Authorization': `Bearer ${data.accessToken}` }
+      });
       const profiles = await profileRes.json();
 
       if (profiles.length === 0) {
@@ -67,18 +70,11 @@ function Login() {
         const profileData = await res.json();
         setProfileId(profileData.id);
       } else {
-        // tomar primer perfil por defecto
         setProfileId(profiles[0].id);
       }
 
-      navigate('/')
-
-      console.log(data);
-      console.log("tokens guardados: ", data);
-
-      setTimeout(() => {
-        navigate('/');
-      }, 1000)
+      // Redirigir
+      navigate('/');
 
     } catch (error) {
       setError(error.message);
@@ -86,9 +82,9 @@ function Login() {
     }
   };
 
+
   return (
     <div style={{ backgroundColor: '#121212', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <NavegadorPrincipal />
       <Container style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
         <Row>
           <Col>

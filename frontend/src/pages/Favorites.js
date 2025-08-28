@@ -20,7 +20,6 @@ const watchLaterMovies = [
 function Favorites() {
   return (
     <div style={{ backgroundColor: '#121212', color: 'white', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <NavegadorPrincipal />
       <Container style={{ flex: 1, padding: '2rem' }}>
         {/* Mis Favoritos */}
         <h3>Mis Favoritos</h3>

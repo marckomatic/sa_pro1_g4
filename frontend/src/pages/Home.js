@@ -39,7 +39,6 @@ function Home() {
 
   return (
     <div style={{ backgroundColor: '#121212', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <NavegadorPrincipal />
 
       <div style={{ flex: 1, padding: '1rem' }}>
         {recentlyViewed.length > 0 && <MovieCarousel title="Vistos recientemente" movies={recentlyViewed} />}

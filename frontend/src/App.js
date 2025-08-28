@@ -8,8 +8,13 @@ import Register from './pages/Register';
 import MovieDetails from './pages/MovieDetails';
 import Profile from './pages/Profile';
 import Favorites from './pages/Favorites';
+import Subscriptions from './components/Subscriptions';
+import BulkContentUploader from './components/BulkContentUploader';
 
-// Contexto de autenticacion
+// Componentes
+import NavegadorPrincipal from './components/Navbar';
+
+// Contexto de autenticación
 import { AuthProvider } from './context/AuthContext';
 
 // Estilos globales
@@ -19,6 +24,7 @@ function App() {
   return (
     <AuthProvider>
       <Router>
+        <NavegadorPrincipal /> {/* Navbar siempre visible */}
         <Routes>
           {/* Página principal */}
           <Route path="/" element={<Home />} />
@@ -36,10 +42,24 @@ function App() {
           {/* Favoritos y Ver luego */}
           <Route path="/favorites" element={<Favorites />} />
 
+          {/* Suscripciones */}
+          <Route path="/subscriptions" element={<Subscriptions />} />
+
+          {/* Admin: Bulk upload */}
+          <Route path="/bulk-upload/genres" element={<BulkContentUploader type="genres" />} />
+          <Route path="/bulk-upload/contents" element={<BulkContentUploader type="contents" />} />
+
           {/* Ruta para no encontrada */}
-          <Route path="*" element={<h2 style={{ color: 'white', textAlign: 'center', marginTop: '2rem' }}>Página no encontrada</h2>} />
+          <Route 
+            path="*" 
+            element={
+              <h2 style={{ color: 'white', textAlign: 'center', marginTop: '2rem' }}>
+                Página no encontrada
+              </h2>
+            } 
+          />
         </Routes>
-    </Router>
+      </Router>
     </AuthProvider>
   );
 }

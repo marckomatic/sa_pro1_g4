@@ -1,0 +1,9 @@
+[
+  { "id": 1, "name": "Acción" },
+  { "id": 2, "name": "Comedia" },
+  { "id": 3, "name": "Drama" },
+  { "id": 4, "name": "Terror" },
+  { "id": 5, "name": "Suspenso" },
+  { "id": 6, "name": "Aventura" },
+  { "id": 7, "name": "Animación" }
+]
