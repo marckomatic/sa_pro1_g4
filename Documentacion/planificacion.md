@@ -493,7 +493,68 @@ DELETE: /api/report-actions/:id
 
 ### Definición de API para Auth Services:
 
+#### Registrar Usuario
+**POST** `/register`
 
+- **Descripción**: Crea un nuevo usuario en el sistema.
+- **Request Body**:
+```json
+{
+  "email": "usuario@ejemplo.com",
+  "password": "contraseña123",
+  "first_name": "Juan",
+  "last_name": "Pérez"
+}
+```
+
+POST /login
+
+Descripción: Valida credenciales y entrega tokens JWT.
+
+Request Body:
+
+```
+{
+  "email": "usuario@ejemplo.com",
+  "password": "contraseña123"
+}
+```
+
+Response:
+```
+{
+  "message": "Success in login",
+  "accessToken": "jwt.access.token",
+  "refreshToken": "jwt.refresh.token",
+  "user": {
+    "id": 1,
+    "email": "usuario@ejemplo.com",
+    "name": "Juan",
+    "lastname": "Pérez"
+  }
+}
+```
+
+POST /refresh
+
+Descripción: Genera un nuevo access token a partir de un refresh token válido.
+
+Request Body:
+
+Request Body:
+
+```
+{
+  "refreshToken": "jwt.refresh.token"
+}
+```
+
+Response:
+```
+{
+  "accessToken": "nuevo.jwt.access.token"
+}
+```
 
 ### Definición de API para Content Services:
 
