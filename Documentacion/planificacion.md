@@ -1694,16 +1694,16 @@ En este proyecto se adoptó la metodología ágil Kanban como marco de trabajo.
 
 Kanban permite un flujo de trabajo continuo, flexible y altamente visual, adecuado para la gestión de tareas en equipos pequeños y distribuidos. A diferencia de otros enfoques más estructurados como Scrum, Kanban se centra en la visualización del flujo de trabajo, la limitación del trabajo en progreso (WIP) y la entrega continua de valor.
 
-![Tablero Kanban](./Pruebas/Tablero Kanban 1.jpg)
+![Tablero Kanban](./Pruebas/Tablero_Kanban_1.jpg)
 
 
 ### Planificación (Backlog)
 
 La planificación se realizó a través de un backlog priorizado, en el cual se registraron todas las historias de usuario, tareas técnicas y requisitos no funcionales. Este backlog sirvió como fuente de entrada al tablero Kanban, garantizando que las actividades más importantes y de mayor valor fueran atendidas primero.
 
-![Backlog 1](./Pruebas/Captura pantalla backlog 1.jpg)
+![Backlog 1](./Pruebas/Captura_pantalla_backlog_1.jpg)
 
-![Backlog 2](./Pruebas/Caputra de pantalla backlog 2.jpg)
+![Backlog 2](./Pruebas/Caputra_de_pantalla_backlog_2.jpg)
 
 
 ### División de Tareas (Sprints)
@@ -1712,9 +1712,12 @@ Las tareas se organizaron en un tablero Kanban con columnas que representaban el
 
 Por hacer (To Do)
 
-![Backlog 1](./Pruebas/Captura pantalla backlog 1.jpg)
+![Backlog 1](./Pruebas/Captura_pantalla_backlog_1.jpg)
 
-![Backlog 2](./Pruebas/Caputra de pantalla backlog 2.jpg)
+![Backlog 2](./Pruebas/Caputra_de_pantalla_backlog_2.jpg)
+
+![Backlog 2](./Pruebas/Caputra_de_pantalla_backlog_2.jpg)
+
 
 En progreso (In Progress)
 
