@@ -1701,9 +1701,9 @@ Kanban permite un flujo de trabajo continuo, flexible y altamente visual, adecua
 
 La planificación se realizó a través de un backlog priorizado, en el cual se registraron todas las historias de usuario, tareas técnicas y requisitos no funcionales. Este backlog sirvió como fuente de entrada al tablero Kanban, garantizando que las actividades más importantes y de mayor valor fueran atendidas primero.
 
-![Backlog 1](./Pruebas/Captura pantalla backlog 1.jpg)
+![Backlog 1](./Pruebas/Captura_pantalla_backlog_1.jpg)
 
-![Backlog 2](./Pruebas/Caputra de pantalla backlog 2.jpg)
+![Backlog 2](./Pruebas/Caputra_de_pantalla_backlog_2.jpg)
 
 
 ### División de Tareas (Sprints)
@@ -1712,9 +1712,12 @@ Las tareas se organizaron en un tablero Kanban con columnas que representaban el
 
 Por hacer (To Do)
 
-![Backlog 1](./Pruebas/Captura pantalla backlog 1.jpg)
+![Backlog 1](./Pruebas/Captura_pantalla_backlog_1.jpg)
 
-![Backlog 2](./Pruebas/Caputra de pantalla backlog 2.jpg)
+![Backlog 2](./Pruebas/Caputra_de_pantalla_backlog_2.jpg)
+
+![Backlog 2](./Pruebas/Caputra_de_pantalla_backlog_2.jpg)
+
 
 En progreso (In Progress)
 
