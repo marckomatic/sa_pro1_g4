@@ -17,7 +17,7 @@ function Profile() {
     const fetchProfiles = async () => {
       if(!user) return;
       try {
-        const res = await fetch(`http://localhost:4002/api/users/${user.id}/profiles`);
+        const res = await fetch(`http://localhost:30000/backend/user-service/api/users/${user.id}/profiles`);
         if (!res.ok) throw new Error('Error al obtener perfiles');
         const data = await res.json();
         setProfiles(data);
@@ -53,7 +53,7 @@ function Profile() {
     setError('');
 
     try {
-      const res = await fetch(`http://localhost:4002/api/profiles/${selectedProfile.id}`, {
+      const res = await fetch(`http://localhost:30000/backend/content-service/api/profiles/${selectedProfile.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
@@ -78,7 +78,7 @@ function Profile() {
   const handleDelete = async () => {
     if (!window.confirm('¿Seguro que quieres eliminar este perfil?')) return;
     try {
-      const res = await fetch(`http://localhost:4002/api/profiles/${selectedProfile.id}`, {
+      const res = await fetch(`http://localhost:30000/backend/content-service/api/profiles/${selectedProfile.id}`, {
         method: 'DELETE',
       });
       if (!res.ok) throw new Error('Error al eliminar perfil');
@@ -105,7 +105,7 @@ function Profile() {
     const defaultAvatar = 'https://randomuser.me/api/portraits/lego/2.jpg';
 
     try {
-      const res = await fetch(`http://localhost:4002/api/users/${user.id}/profiles`, {
+      const res = await fetch(`http://localhost:30000/backend/user-service/api/users/${user.id}/profiles`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 

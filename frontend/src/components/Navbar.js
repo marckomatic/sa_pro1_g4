@@ -18,7 +18,7 @@ function NavegadorPrincipal() {
         const fetchProfiles = async () => {
             if (!user) return;
             try {
-                const res = await fetch(`http://localhost:4002/api/users/${user.id}/profiles`);
+                const res = await fetch(`http://localhost:30000/backend/user-service/api/users/${user.id}/profiles`);
                 if (!res.ok) throw new Error('Error al obtener perfiles');
                 const data = await res.json();
                 setProfiles(data);

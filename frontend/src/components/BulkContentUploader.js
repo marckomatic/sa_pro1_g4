@@ -9,8 +9,8 @@ function BulkContentUploader({ type }) {
     const [errors, setErrors] = useState([]);
 
     const endpointMap = {
-        genres: 'http://localhost:4003/genres',       // Nuevo endpoint de géneros
-        contents: 'http://localhost:4003/contents',   // Películas
+        genres: 'http://localhost:30000/backend/content-service/genres',       // Nuevo endpoint de géneros
+        contents: 'http://localhost:30000/backend/content-service/contents',   // Películas
     };
 
     const handleFileChange = (e) => {

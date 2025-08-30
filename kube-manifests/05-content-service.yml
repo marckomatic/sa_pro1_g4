@@ -1,0 +1,46 @@
+# --- Content Service ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: content-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: content-service
+  template:
+    metadata:
+      labels:
+        app: content-service
+    spec:
+      containers:
+      - name: content-service
+        image: localhost/mi-content-service:v1
+        ports:
+        - containerPort: 4003
+        env:
+        - name: NODE_ENV
+          valueFrom: { configMapKeyRef: { name: app-config, key: CONTENT_NODE_ENV } }
+        - name: PORT
+          valueFrom: { configMapKeyRef: { name: app-config, key: CONTENT_PORT } }
+        - name: DB_HOST
+          valueFrom: { configMapKeyRef: { name: app-config, key: CONTENT_DB_HOST } }
+        - name: DB_USER
+          valueFrom: { configMapKeyRef: { name: app-config, key: CONTENT_DB_USER } }
+        - name: DB_NAME
+          valueFrom: { configMapKeyRef: { name: app-config, key: CONTENT_DB_NAME } }
+        - name: DB_PORT
+          valueFrom: { configMapKeyRef: { name: app-config, key: CONTENT_DB_PORT } }
+        - name: DB_PASS
+          valueFrom: { secretKeyRef: { name: app-secrets, key: DB_PASS } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: content-service
+spec:
+  selector:
+    app: content-service
+  ports:
+  - port: 4003
+    targetPort: 4003

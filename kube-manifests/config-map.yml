@@ -1,0 +1,32 @@
+# --- CONFIGMAPS: Variables de entorno no secretas ---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  # Gateway
+  GATEWAY_PORT: "3000"
+  AUTH_SERVICE_URL: "http://authentication-service:4001"
+  USER_SERVICE_URL: "http://user-service:4002"
+  CONTENT_SERVICE_URL: "http://content-service:4003"
+  # Auth Service
+  AUTH_PORT: "4001"
+  AUTH_USERS_SERVICE_URL: "http://user-service:4002/api"
+  AUTH_DB_HOST: "db-authentication"
+  AUTH_DB_USER: "root"
+  AUTH_DB_NAME: "authentication_service"
+  AUTH_DB_PORT: "3306"
+  # User Service
+  USER_NODE_ENV: "dotenv"
+  USER_PORT: "4002"
+  USER_DB_HOST: "db-user"
+  USER_DB_USER: "root"
+  USER_DB_NAME: "user_db"
+  USER_DB_PORT: "3306"
+  # Content Service
+  CONTENT_NODE_ENV: "dotenv"
+  CONTENT_PORT: "4003"
+  CONTENT_DB_HOST: "db-content"
+  CONTENT_DB_USER: "root"
+  CONTENT_DB_NAME: "content_db"
+  CONTENT_DB_PORT: "3306"

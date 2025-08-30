@@ -1,0 +1,134 @@
+services:
+  # --- Frontend UI ---
+  frontend:
+    build: ./frontend
+    container_name: frontend-app
+    restart: always
+    ports:
+      - "8080:80"
+
+  # --- API Gateway ---
+  gateway_service:
+    build: ./gateway_service
+    container_name: api-gateway
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      # --- Variables para TU Gateway Service ---
+      PORT: 3000
+      JWT_SECRET: aK9$!sF8&zP@vT2#bN7gH5jR3cE6qW4yU1iO0pL*mK(jI9hG7fD5sA2)z
+      AUTH_SERVICE_URL: "http://authentication_service:4001"
+      USER_SERVICE_URL: "http://user_service:4002"
+      CONTENT_SERVICE_URL: "http://content_service:4003"
+    depends_on:
+      - authentication_service
+      - user_service
+      - content_service
+
+  # --- Servicio de Autenticación ---
+  authentication_service:
+    build: ./authentication_service
+    container_name: auth-node-service
+    restart: always
+    environment:
+      # --- Variables para TU Authentication Service ---
+      PORT: 4001
+      JWT_SECRET: aK9$!sF8&zP@vT2#bN7gH5jR3cE6qW4yU1iO0pL*mK(jI9hG7fD5sA2)z
+      JWT_REFRESH_SECRET: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      USERS_SERVICE_URL: "http://user_service:4002/api"
+      DB_HOST: db_authentication
+      DB_USER: root
+      DB_PASSWORD: 40499335aB
+      DB_NAME: authentication_service 
+      DB_PORT: 3306
+    depends_on:
+      db_authentication: { condition: service_healthy }
+
+  # --- Servicio de Usuario ---
+  user_service:
+    build: ./user_service
+    container_name: user-node-service
+    restart: always
+    environment:
+      # --- Variables para TU User Service ---
+      NODE_ENV: dotenv
+      PORT: 4002
+      DB_HOST: db_user
+      DB_USER: root
+      DB_PASS: 40499335aB
+      DB_NAME: user_db
+      DB_PORT: 3306
+    depends_on:
+      db_user: { condition: service_healthy }
+
+  # --- Servicio de Contenido ---
+  content_service:
+    build: ./content_service
+    container_name: content-node-service
+    restart: always
+    environment:
+      # --- Variables para TU Content Service ---
+      NODE_ENV: dotenv
+      PORT: 4003
+      DB_HOST: db_content
+      DB_USER: root
+      DB_PASS: 40499335aB 
+      DB_NAME: content_db
+      DB_PORT: 3306
+    depends_on:
+      db_content: { condition: service_healthy }
+
+  # --- Bases de Datos ---
+  db_authentication:
+    image: mysql:8.0
+    container_name: auth-mysql-db
+    restart: always
+    environment:
+      # --- Variable OBLIGATORIA para la IMAGEN DE MYSQL ---
+      MYSQL_ROOT_PASSWORD: 40499335aB
+    volumes:
+      - ./db_authentication_service:/docker-entrypoint-initdb.d
+      - auth_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p40499335aB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db_user:
+    image: mysql:8.0
+    container_name: user-mysql-db
+    restart: always
+    environment:
+      # --- Variable OBLIGATORIA para la IMAGEN DE MYSQL ---
+      MYSQL_ROOT_PASSWORD: 40499335aB
+    volumes:
+      - ./db_user_service:/docker-entrypoint-initdb.d
+      - user_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p40499335aB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db_content:
+    image: mysql:8.0
+    container_name: content-mysql-db
+    restart: always
+    environment:
+      # --- Variable OBLIGATORIA para la IMAGEN DE MYSQL ---
+      MYSQL_ROOT_PASSWORD: 40499335aB
+    volumes:
+      - ./db_content_service:/docker-entrypoint-initdb.d
+      - content_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p40499335aB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  auth_db_data:
+  user_db_data:
+  content_db_data:

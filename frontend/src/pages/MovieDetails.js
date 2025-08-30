@@ -12,7 +12,7 @@ function MovieDetails() {
   const [loading, setLoading] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:4003/contents/${id}`)
+    fetch(`http://localhost:30000/backend/content-service/contents/${id}`)
       .then(res => res.json())
       .then(data => {
         setMovie(data);
@@ -75,7 +75,7 @@ function MovieDetails() {
                 onClick={() => {
                   // POST a /profiles/{profileId}/favorites
                   if (!user) return;
-                  fetch(`http://localhost:3002/profiles/${user.profileId}/favorites`, {
+                  fetch(`http://localhost:30000/backend/content-service/profiles/${user.profileId}/favorites`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ content_id: movie.id })
@@ -89,7 +89,7 @@ function MovieDetails() {
                 onClick={() => {
                   // POST a /profiles/{profileId}/watch-later
                   if (!user) return;
-                  fetch(`http://localhost:3002/profiles/${user.profileId}/watch-later`, {
+                  fetch(`http://localhost:30000/backend/content-service/profiles/${user.profileId}/watch-later`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ content_id: movie.id })

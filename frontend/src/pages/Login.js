@@ -23,7 +23,7 @@ function Login() {
     }
 
     try {
-      const response = await fetch('http://localhost:4001/api/auth/login', {
+      const response = await fetch('http://localhost:30000/backend/auth-service/api/auth/login', {
         method: "POST",
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -53,13 +53,13 @@ function Login() {
       localStorage.setItem("user", JSON.stringify(data.user));
 
       // Traer perfiles
-      const profileRes = await fetch(`http://localhost:4002/api/users/${data.user.id}/profiles`, {
+      const profileRes = await fetch(`http://localhost:30000/backend/user-service/api/users/${data.user.id}/profiles`, {
         headers: { 'Authorization': `Bearer ${data.accessToken}` }
       });
       const profiles = await profileRes.json();
 
       if (profiles.length === 0) {
-        const res = await fetch(`http://localhost:4002/api/users/${data.user.id}/profiles`, {
+        const res = await fetch(`http://localhost:30000/backend/user-service/api/users/${data.user.id}/profiles`, {
           method: "POST",
           headers: {
             'Content-Type': 'application/json',

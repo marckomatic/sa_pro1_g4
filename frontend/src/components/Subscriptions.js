@@ -13,7 +13,7 @@ function Subscriptions() {
     const fetchSubscriptions = async () => {
       if (!user) return;
       try {
-        const res = await fetch(`http://localhost:4002/api/users/${user.id}/subscriptions`);
+        const res = await fetch(`http://localhost:30000/backend/user-service/api/users/${user.id}/subscriptions`);
         if (!res.ok) throw new Error('Error al obtener suscripciones');
         const data = await res.json();
         setSubscriptions(data);
@@ -30,7 +30,7 @@ function Subscriptions() {
       const startDate = new Date().toISOString().split('T')[0];
 
       // 1️⃣ Crear suscripción
-      const resSub = await fetch('http://localhost:4002/api/subscriptions', {
+      const resSub = await fetch('http://localhost:30000/backend/user-service/api/subscriptions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -46,7 +46,7 @@ function Subscriptions() {
 
       // 2️⃣ Si es PREMIUM, crear pago
       if (plan_code === 'PREMIUM') {
-        const resPay = await fetch(`http://localhost:4002/api/subscriptions/${newSub.id}/payments`, {
+        const resPay = await fetch(`http://localhost:30000/backend/user-service/api/subscriptions/${newSub.id}/payments`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -70,7 +70,7 @@ function Subscriptions() {
   // Cancelar suscripción
   const handleCancel = async (subId) => {
     try {
-      const res = await fetch(`http://localhost:4002/api/subscriptions/${subId}`, {
+      const res = await fetch(`http://localhost:30000/backend/user-service/api/subscriptions/${subId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: 'CANCELLED' }),

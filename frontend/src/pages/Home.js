@@ -31,10 +31,10 @@ function Home() {
   useEffect(() => {
     if(!profileId) return;
 
-    fetchData(`http://localhost:4003/profiles/${profileId}/recently-viewed?limit=10`, setRecentlyViewed);
-    fetchData(`http://localhost:4003/catalog/popular?plan=FREE`, setPopular);
-    fetchData(`http://localhost:4003/catalog/recent?plan=FREE`, setRecentlyAdded);
-    fetchData(`http://localhost:4003/catalog/top15?plan=FREE`, setTop15)
+    fetchData(`http://localhost:30000/backend/content-service/profiles/${profileId}/recently-viewed?limit=10`, setRecentlyViewed);
+    fetchData(`http://localhost:30000/backend/content-service/catalog/popular?plan=FREE`, setPopular);
+    fetchData(`http://localhost:30000/backend/content-service/catalog/recent?plan=FREE`, setRecentlyAdded);
+    fetchData(`http://localhost:30000/backend/content-service/catalog/top15?plan=FREE`, setTop15)
   }, [profileId, accessToken])
 
   return (

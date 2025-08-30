@@ -1,0 +1,58 @@
+# --- Content DB ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db-content
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db-content
+  template:
+    metadata:
+      labels:
+        app: db-content
+    spec:
+      containers:
+      - name: db-content
+        image: mysql:8.0
+        ports:
+        - containerPort: 3306
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          valueFrom: { secretKeyRef: { name: app-secrets, key: MYSQL_ROOT_PASSWORD } }
+        volumeMounts:
+        - name: content-db-data
+          mountPath: /var/lib/mysql
+        - name: content-db-init
+          mountPath: /docker-entrypoint-initdb.d
+      volumes:
+      - name: content-db-data
+        persistentVolumeClaim:
+          claimName: content-db-pvc
+      - name: content-db-init
+        hostPath:
+          path: ./db_content_service
+          type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-content
+spec:
+  selector:
+    app: db-content
+  ports:
+  - port: 3306
+    targetPort: 3306
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: content-db-pvc
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

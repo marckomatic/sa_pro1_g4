@@ -5,7 +5,7 @@ import * as TokenService from '../services/token.service.js';
 
 export const register = async (req, res, next) => {
   const data = req.body;
-
+  console.log("\n\n", req)
   // Validaciones básicas (opcional pero recomendado)
   if (!data.email || ! data.password) {
     return res.status(400).json({ message: 'Email y contraseña son requeridos' });
